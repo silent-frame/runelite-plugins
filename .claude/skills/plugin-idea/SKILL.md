@@ -47,6 +47,8 @@ The pitch sells the plugin to a player. It should be fun to read and impossible 
   - exact figures ("1 in 5,000")
   - future work as "on our radar", never promised
 - **Show, don't summarise.** Describe the moment the player sees, with a concrete example, instead of an adjective ("a 2 lb 3 oz trout", not "fun sizes"). Never restate the request back ("adds whimsy", "solves a common request").
+- **Vary the rhythm; never sound algorithmic.** Mix sentence lengths and shapes, and vary the tone between sections. Before publishing, reread for repeated patterns and break them up: the same opener ("Every…" three times), stacked question-then-answer beats ("That trout? A 2 lb…"), or matched pairs ("same fish, same XP"). Use any one device once.
+- **Let jokes land softly.** A gentle, believable aside beats a blunt punchline. "A rocking chair, and nobody left to listen to his stories" works; following it with "He hated every minute of it." jars.
 - **Say what it doesn't do** in plain words: no effect on the game, what data stays local.
 - **Borrow the tone, not the identity.** No Mod names, no Jagex team sign-off, nothing that reads as an official Jagex announcement.
 - **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore.
