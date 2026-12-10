@@ -65,7 +65,7 @@ The panel's look and Bonzo's lines are designed in section 9, added in a follow-
 - **Named legends:** one famous individual per species, catchable once per account.
 - **More catches:** barbarian, aerial and sailing fishing, minnows, karambwans, Tempoross and others with different or missing messages. Each joins the trophy wall as its own section.
 
-## 2. Prior art: does this already exist?
+## 2. Existing plugins: does this already exist?
 Searched on 2026-12-10:
 - [x] Plugin Hub listing: https://runelite.net/plugin-hub. The listing is sorted by installs; its search box didn't filter without JavaScript, so the most-installed third (down to about 600 installs) was read in full. No plugin there gives caught fish a size or weight, keeps per-species record catches, or uses a trophy, contest, Bonzo or Hemenster theme.
 - [x] Plugin Hub descriptor files: https://github.com/runelite/plugin-hub/tree/master/plugins. All 3,555 descriptor names were searched for `fish`, `angl`, `carp`, `catch`, `trophy`, `contest`, `record`, `size`, `weight`, `bonzo` and `hemenster`. For each of the 20 fishing-related matches, the `runelite-plugin.properties` description and tags at the pinned commit were read. None does this.
