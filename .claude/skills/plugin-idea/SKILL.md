@@ -32,6 +32,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
      3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
      4. The template's remaining sections.
    - Leave out how the idea was arrived at: research steps, rejected candidates, the original request. The PR is about the plugin.
+   - Keep our own working rules out of both the pitch and In plain words: no "never as fact", "our own writing, not a quote", "because the design gate comes first", or compliance lists of what the plugin doesn't touch. Describe the plugin as a player would meet it. Those constraints belong in the design doc and in Prior art and rules, where the reviewer checks them.
    - **Check the layout** of the design doc and the PR description before publishing, and again after every edit:
      - a blank line before and after every table (without it, the next paragraph renders as an extra table row)
      - no tables or extra paragraphs nested inside list items; give them their own heading instead
