@@ -92,4 +92,13 @@ public class FormatAndLayoutTest
 		out.writeBytes(ByteBuffer.allocate(8).putInt(width).putInt(height).array());
 		return out.toByteArray();
 	}
+
+	@Test
+	public void gradlewIsExecutableInGit() throws IOException
+	{
+		// Windows has no executable flag, so only git records it. Without it, CI on Linux can't run ./gradlew
+		// (exit code 126), and nothing on our Windows PCs would notice.
+		assertEquals("gradlew must be staged as executable (git update-index --chmod=+x gradlew)", "100755",
+			GitFiles.stagedMode(TestSupport.repoRoot(), "gradlew"));
+	}
 }
