@@ -30,6 +30,16 @@ public final class GitFiles
 		return lsFiles(root, "--others", "--ignored", "--exclude-standard", "--directory");
 	}
 
+	/**
+	 * Returns the file mode git has staged for a path, such as "100755" for an executable, or null if it isn't tracked.
+	 * Staged rather than committed, because the check runs before the commit it guards.
+	 */
+	public static String stagedMode(Path root, String path) throws IOException
+	{
+		List<String> entries = lsFiles(root, "--stage", "--", path);
+		return entries.isEmpty() ? null : entries.get(0).split(" ", 2)[0];
+	}
+
 	private static List<String> lsFiles(Path root, String... options) throws IOException
 	{
 		List<String> command = new ArrayList<>(List.of("git", "-C", root.toString(), "ls-files", "-z"));
