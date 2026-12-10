@@ -4,14 +4,14 @@
 **Date:** 2026-12-10
 
 ## 1. What it does, for players
-Fishing is one of the longest grinds in the game: a player with 200m Fishing XP has made roughly two million catches, and every shark looks the same as the last. Bonzo's Trophy Wall gives each catch a little story. In the Fishing Contest quest, Bonzo runs the contest at Hemenster and awards the Fishing trophy. In this plugin he never stopped judging: every fish you catch gets a size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary; a few are Fine, Specimen, Monster or Legendary, and once in millions of catches comes a Mythic. A side panel is your trophy wall: your biggest (and smallest) catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see, the wall highlights the new trophy, and Legendary or better catches can trigger RuneLite's notification so AFK fishers don't miss them.
+Bonzo's Trophy Wall adds a bit of whimsy to fishing: every shark in the game is the same shark, and this gives each catch a little story. In the Fishing Contest quest, Bonzo runs the contest at Hemenster and awards the Fishing trophy. In this plugin he never stopped judging: every fish you catch gets a size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary; a few are Fine, Specimen, Monster or Legendary, and once in millions of catches comes a Mythic. A side panel is your trophy wall: your biggest (and smallest) catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see, the wall highlights the new trophy, and Legendary or better catches can trigger RuneLite's notification so AFK fishers don't miss them.
 
 The sizes are flavour. They don't exist in the game, change nothing about the catch, and give no in-game reward.
 
 ### Version 1 scope
 - **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list and the exact message for each is confirmed against the OSRS Wiki and the dev client during the build; nothing here assumes a message format.
 - **Sizes:** pure luck. Each catch rolls a percentile; the percentile picks the tier and, within the species' range, the size. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
-- **Tiers,** tuned so that long-term fishers still find something new:
+- **Tiers,** tuned so that someone who fishes for years (200m Fishing XP is roughly two million catches) still finds something new:
 
   | Tier | About 1 in |
   |---|---|
@@ -25,6 +25,17 @@ The sizes are flavour. They don't exist in the game, change nothing about the ca
 - **Records per species:** biggest and smallest, each with date, tier and place caught.
 - **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Legendary and Mythic catches.
 - **Units:** pounds and ounces, or kilograms (config).
+
+### The game's own big fish
+The game already has real trophy fish. Per the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)): a big bass, big swordfish or big shark comes from about 1 in 1,000, 1 in 2,500 and 1 in 5,000 of that species' catches. The game says "You catch an enormous shark!", the big fish replaces the normal one, and it can be stuffed by the taxidermist in Canifis and mounted in a player-owned house's Skill Hall.
+
+The plugin treats these as the real thing, never as one of its own rolls:
+- **They outrank every rolled fish.** A big fish gets a size from its own band, above the top of its species' normal range. Once you land one it's your biggest of that species, and no rolled Mythic can ever beat it. It's marked **Genuine** instead of getting a tier, so the tier ladder stays for ordinary catches.
+- **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
+- **Bonzo always reacts,** whatever the record settings: "Now THAT'S going on the wall! Get it to the taxidermist in Canifis." It plays the record celebration and, if notifications are on, a notification.
+- **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
+- **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and it would turn whimsy into a dry-streak meter.
+- **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
 
 ### Planned for later (not in version 1)
 - **Bonzo's weekly contest:** a featured species and target weight each week, computed from the date alone, so every player sees the same contest with no server and no network.
@@ -40,7 +51,7 @@ Searched on 2026-12-10:
 
 | Existing plugin | Link to its source | What it does | Overlap with ours |
 |---|---|---|---|
-| Big Fish Probability | https://github.com/sepcol/big-fish-probability | Tracks the odds of getting the real "Big bass/swordfish/shark" items | Name only: it tracks a real game drop, not sizes of ordinary catches |
+| Big Fish Probability | https://github.com/sepcol/big-fish-probability | Tracks the odds of getting the real big bass, swordfish and shark | Both notice the big fish. It shows odds; we never do. We celebrate the catch and put it on the wall, and size every other catch |
 | Fishing (built-in) | https://github.com/runelite/runelite/tree/master/runelite-client/src/main/java/net/runelite/client/plugins/fishing | Spot overlays and session catch rate | Both count catches; no sizes, tiers or records |
 | Fishing Counter Ultimate | https://github.com/sleepywaffle96-maker/runelite-fishing-counter | Counts fish by type, with a "luck tracker" | Counting only; no sizes or records |
 | Codex Annals | https://github.com/Nubles/OSRS-Codex-Annals | A lifetime timeline of account milestones | Celebrates milestones, not fish |
@@ -72,7 +83,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 
 ## 6. Data flows
 - Network: none.
-- Files: none (records go through `ConfigManager`). The records are small: two per species plus a count per tier, for about 20 species.
+- Files: none (records go through `ConfigManager`). The records are small: per species, two records, a catch count and a count per tier; per big fish, its first catch, a count and the catch count at the last one. About 20 species in all.
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
@@ -83,7 +94,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 - What happens when it's turned off mid-game: everything removed by `PluginLifecycle`: the panel button, the event subscriptions and any pending notification.
 
 ## 8. Open questions
-1. **Catch messages.** Do all standard catches announce themselves with a "You catch…" message, and does the plural form ("some shrimps") need special handling? To confirm in the dev client before the species table is final.
+1. **Catch messages.** Do all standard catches announce themselves with a "You catch…" message, and does the plural form ("some shrimps") need special handling? The wiki already shows the wording varies: "You catch a raw bass." but "You catch a shark!". So every message is confirmed in the dev client before the species table is final.
 2. **Multiple fish at once.** Some methods give two fish in one action. Does each fish get its own roll? Proposed: yes, one roll per fish the message names.
 3. **Size ranges.** Real-world ranges suit real species; fantasy fish (lava eel, anglerfish, dark crab, sacred eel) need invented ones. Who signs off on the table: is a plausible range enough?
 4. **Fishing area names.** A small bundled table of fishing spots by map region, with "Unknown waters" for the rest. Is that enough, or should version 1 skip the place altogether?
