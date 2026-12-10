@@ -4,36 +4,41 @@
 **Date:** 2026-12-10
 
 ## 1. What it does, for players
-Every angler has a tale about the one that got away, and the fish gets bigger every time it's told. Bonzo's Trophy Wall gives those tales a witness. In the Fishing Contest quest, Bonzo runs the contest at Hemenster and awards the Fishing trophy. In this plugin he never stopped judging: every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary. A rare few are Keepers or Specimens, the game's own big fish count as Genuine, and beyond those are the Monsters, Legends and Tall Tales: the fish that outgrow even the game's "enormous" ones. A side panel is your trophy wall: your biggest (and smallest) catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see, the wall highlights the new trophy, and Genuine, Monster or rarer catches can trigger RuneLite's notification so AFK fishers don't miss them.
+Every angler has a tale about the one that got away, and the fish gets bigger every time it's told. Bonzo's Trophy Wall gives those tales a witness.
+
+Bonzo judges the Fishing Contest quest: he takes your entry fee and awards the Fishing trophy for the giant carp. In this plugin he never stopped judging. Every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary. A rare few are Keepers or Specimens, the game's own big fish count as Genuine, and beyond those are the Monsters, Legends and Tall Tales: fish that outgrow even the game's "enormous" ones.
+
+A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see and the wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
 
 The sizes are flavour. They don't exist in the game, change nothing about the catch, and give no in-game reward.
 
 ### Version 1 scope
 - **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list and the exact message for each is confirmed against the OSRS Wiki and the dev client during the build; nothing here assumes a message format.
 - **Sizes:** pure luck. Each catch rolls a percentile; the percentile picks the tier and, within that tier's band of the species' range, the size. A higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
-- **Tiers,** anchored to the game's own landmarks for rarity (the real big fish, and Heron, the Fishing pet), so that each named tier feels special in RuneScape terms and someone who fishes for years still finds something new:
-
-  | Tier | Chance per catch | Next to this game landmark |
-  |---|---|---|
-  | Ordinary | most catches | |
-  | Keeper | 1 in 1,024 | about as rare as a big bass |
-  | Specimen | 1 in 2,500 | as rare as a big swordfish |
-  | Genuine | the game's own rate | only the game's real big fish (see below) |
-  | Monster | 1 in 50,000 | the same league as the Heron pet ([about 1 in 80,000 at sharks](https://oldschool.runescape.wiki/w/Heron)) |
-  | Legend | 1 in 1,000,000 | rarer than the Heron at almost every fish |
-  | Tall Tale | 1 in 20,000,000 | 200m Fishing XP is roughly two million catches: about a 1 in 10 lifetime chance |
-
-  Species with no real big fish skip the Genuine tier.
-
 - **Records per species:** biggest and smallest, each with date, tier and place caught.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Monster and rarer catches (Genuine big fish notify too, below).
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
 - **Units:** pounds and ounces, or kilograms (config).
+
+### Tiers
+The odds are anchored to the game's own landmarks for rarity (the real big fish, and Heron, the Fishing pet), so that each named tier feels special in RuneScape terms and someone who fishes for years still finds something new.
+
+| Tier | Chance per catch | Next to this game landmark |
+|---|---|---|
+| Ordinary | most catches | |
+| Keeper | 1 in 1,024 | about as rare as a big bass |
+| Specimen | 1 in 2,500 | as rare as a big swordfish |
+| Genuine | the game's own rate | only the game's real big fish (see below) |
+| Monster | 1 in 50,000 | the same league as Heron ([about 1 in 80,000 at sharks](https://oldschool.runescape.wiki/w/Heron)) |
+| Legend | 1 in 1,000,000 | rarer than Heron at almost every fish |
+| Tall Tale | 1 in 20,000,000 | 200m Fishing XP is roughly two million catches: about a 1 in 10 lifetime chance |
+
+Species with no real big fish skip the Genuine tier.
 
 ### The game's own big fish
 The game already has real trophy fish. Per the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)): a big bass, big swordfish or big shark comes from about 1 in 1,000, 1 in 2,500 and 1 in 5,000 of that species' catches. The game says "You catch an enormous shark!", the big fish replaces the normal one, and it can be stuffed by the taxidermist in Canifis and mounted in a player-owned house's Skill Hall.
 
 The plugin treats these as the real thing, never as one of its own rolls:
-- **They're their own tier: Genuine.** It sits between Specimen and Monster. Its rate is the game's, not ours: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size comes from a band above every Specimen and below every Monster. So the game's "enormous" fish always beat the plugin's Keeper and Specimen catches, and the Monsters, Legends and Tall Tales are the fish that outgrow even those: the tall tales.
+- **They're their own tier: Genuine.** It sits between Specimen and Monster. Its rate is the game's, not ours: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size comes from a band above every Specimen and below every Monster. So the game's "enormous" fish always beat the plugin's Keeper and Specimen catches, and Monsters, Legends and Tall Tales are the fish that outgrow even those.
 - **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The size order is what the wall ranks by, and the game sets that rate, so we keep it.
 - **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
 - **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It plays the record celebration and, if notifications are on, a notification.
@@ -55,10 +60,10 @@ Searched on 2026-12-10:
 
 | Existing plugin | Link to its source | What it does | Overlap with ours |
 |---|---|---|---|
-| Big Fish Probability | https://github.com/sepcol/big-fish-probability | Tracks the odds of getting the real big bass, swordfish and shark | Both notice the big fish. It shows odds; we never do. We celebrate the catch and put it on the wall, and size every other catch |
-| Fishing (built-in) | https://github.com/runelite/runelite/tree/master/runelite-client/src/main/java/net/runelite/client/plugins/fishing | Spot overlays and session catch rate | Both count catches; no sizes, tiers or records |
-| Fishing Counter Ultimate | https://github.com/sleepywaffle96-maker/runelite-fishing-counter | Counts fish by type, with a "luck tracker" | Counting only; no sizes or records |
-| Codex Annals | https://github.com/Nubles/OSRS-Codex-Annals | A lifetime timeline of account milestones | Celebrates milestones, not fish |
+| Big Fish Probability | [sepcol/big-fish-probability](https://github.com/sepcol/big-fish-probability) | Tracks the odds of getting the real big bass, swordfish and shark | Both notice the big fish. It shows odds; we never do. We celebrate the catch and put it on the wall, and size every other catch |
+| Fishing (built-in) | [runelite/runelite: plugins/fishing](https://github.com/runelite/runelite/tree/master/runelite-client/src/main/java/net/runelite/client/plugins/fishing) | Spot overlays and session catch rate | Both count catches; no sizes, tiers or records |
+| Fishing Counter Ultimate | [sleepywaffle96-maker/runelite-fishing-counter](https://github.com/sleepywaffle96-maker/runelite-fishing-counter) | Counts fish by type, with a "luck tracker" | Counting only; no sizes or records |
+| Codex Annals | [Nubles/OSRS-Codex-Annals](https://github.com/Nubles/OSRS-Codex-Annals) | A lifetime timeline of account milestones | Celebrates milestones, not fish |
 
 No existing plugin does this.
 
