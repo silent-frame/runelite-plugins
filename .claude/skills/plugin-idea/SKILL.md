@@ -25,6 +25,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
 
 6. **Write and open it.**
    - Write `docs/designs/<plugin-name>.md` with Status "Proposed", on a branch `docs/design-<plugin-name>`.
+   - **Keep this first PR at idea level:** what the plugin does, its rules and its data, so the reviewer decides only "should we build this, and is it allowed?". Leave section 9 (UI design) as the template has it. Do describe the facts about the UI that the rules check depends on: where it appears, whether it draws over the game, which buttons change anything, and when it writes to chat. Leave out sketches, mockups, colours, icons, styling and the exact wording of any lines a character speaks; they belong in step 7.
    - Run the check command (`.\tools\Invoke-Gradle.ps1 check`): the leak check covers docs too.
    - Open a PR whose description uses `.github/pull_request_template.md` plus two extra sections, in this order:
      1. **The pitch**, a new first section (see "Writing the pitch" below).
@@ -41,6 +42,12 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
      - link text for long URLs in tables, so the columns stay readable
      - one idea per paragraph; split walls of text
    - Don't merge it. The maintainer approves designs.
+
+7. **UI design, in a follow-up PR.** Only after the idea PR merges, and only if the plugin has a UI (a panel, an overlay, or lines a character speaks):
+   - Fill in section 9 of the same design doc, on a branch `docs/design-<plugin-name>-ui`: sketches of each view, how it behaves, the look, the icon, and any character's lines in full.
+   - Same check command, same PR template and the same layout check. The pitch isn't repeated; In plain words says what the UI adds.
+   - A mockup may help the review. Link it only if the reviewer can open it.
+   - Plugin code waits until this PR merges too.
 
 ## Writing the pitch
 The pitch sells the plugin to a player. It should be fun to read and impossible to misunderstand. **Clarity wins** whenever it conflicts with flavour.
@@ -63,7 +70,7 @@ The pitch sells the plugin to a player. It should be fun to read and impossible 
 - **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore. When giving a real NPC a backstory the game doesn't have, tell it as the character's own claims ("or so he tells anyone within earshot").
 
 ## Never
-- Write plugin code, or run `newPlugin`, before the design PR is merged.
+- Write plugin code, or run `newPlugin`, before the design PRs are merged: the idea PR, and the UI design PR if the plugin has a UI.
 - Soften a rules finding to let the idea through.
 - Put personal details, paths or emails in the design doc.
 - Write a pitch that could be mistaken for an announcement from Jagex or RuneLite.

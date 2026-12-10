@@ -1,6 +1,6 @@
 # Plugin design template
 
-Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any plugin code**. The `/plugin-idea` Claude Code skill walks through it. A design is approved when the maintainer approves the PR that adds it. Only then does `newPlugin` run.
+Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any plugin code**. The `/plugin-idea` Claude Code skill walks through it. A design is approved when the maintainer approves the PR that adds it. A plugin with a UI then gets a second PR that fills in section 9. Only when both have merged does `newPlugin` run.
 
 ---
 
@@ -52,3 +52,6 @@ List each entry it will add to `sensitive-apis.txt`, with the reason. "None" is 
 - What happens when it's turned off mid-game: everything removed by `PluginLifecycle`
 
 ## 8. Open questions
+
+## 9. UI design
+Leave this out of the first PR. If the plugin has a UI (a panel, an overlay, or lines a character speaks), a follow-up PR fills it in once the idea is approved: sketches of each view, how it behaves, the look, the icon, and any character's lines in full.

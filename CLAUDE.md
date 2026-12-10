@@ -8,7 +8,7 @@ This repo is public. Two people work in it with Claude Code: a maintainer, and a
 - When something is unclear, ask. Don't guess at game rules.
 
 ## Hard rules
-1. **Design gate first.** Write no plugin feature code until that plugin's design doc (`docs/designs/<name>.md`, from `docs/plugin-design-template.md`) has been approved in a merged PR. Use the `/plugin-idea` skill to write one.
+1. **Design gate first.** Write no plugin feature code until that plugin's design doc (`docs/designs/<name>.md`, from `docs/plugin-design-template.md`) has been approved in a merged PR, plus its UI design PR if the plugin has a UI. Use the `/plugin-idea` skill to write one.
 2. **Never build anything that breaks Jagex's or RuneLite's rules** (`docs/rules-reference.md`). Never build:
    - input automation
    - actions sent to the game server for the player

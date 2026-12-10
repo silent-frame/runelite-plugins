@@ -10,11 +10,13 @@ flowchart LR
   idea["Plugin idea"] --> gate["/plugin-idea:<br/>search for existing plugins,<br/>check the game rules"]
   gate -->|"already exists<br/>or breaks a rule"| stop["Stop"]
   gate -->|"new and allowed"| design["Design PR:<br/>a design doc in docs/designs"]
-  design -->|"approved and merged"| build["Build PRs:<br/>code, tests, changelog"]
+  design -->|"approved and merged"| ui["UI design PR:<br/>section 9 of the same doc<br/>for plugins with a UI"]
+  design -->|"approved and merged,<br/>no UI"| build
+  ui -->|"approved and merged"| build["Build PRs:<br/>code, tests, changelog"]
   build -->|"checks pass,<br/>reviewed, merged"| release["Release to Plugin Hub<br/>(docs/release.md)"]
 ```
 
-- **New plugin ideas** start as a design doc, not code: copy [docs/plugin-design-template.md](docs/plugin-design-template.md) to `docs/designs/<name>.md` and open a PR with just that.
+- **New plugin ideas** start as a design doc, not code: copy [docs/plugin-design-template.md](docs/plugin-design-template.md) to `docs/designs/<name>.md` and open a PR with just that. A plugin with a UI then gets a second, smaller PR for its UI design.
   - We check whether a plugin like it already exists, and whether it follows Jagex's and RuneLite's rules ([docs/rules-reference.md](docs/rules-reference.md)).
   - We don't build plugins that already exist.
 - **Fixes and small improvements:** open an issue first if the change is bigger than a few lines.
