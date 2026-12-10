@@ -10,15 +10,16 @@ In the Fishing Contest quest, Bonzo judges the contest: he takes your entry fee 
 
 Most catches are ordinary. A rare few turn out to be Keepers or Specimens. The game's own big fish count as Genuine. Rarer and bigger still are the Monsters, Legends and Tall Tales, fish that outgrow even the game's "enormous" ones.
 
-A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see and the trophy wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
+A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you land a new biggest catch of Keeper tier or better, Bonzo announces it in a chat line only you can see, and the trophy wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
 
 It's all just for fun. The sizes exist only in the plugin, and nothing about your catch or your XP changes.
 
 ### Version 1 scope
-- **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list, and the exact message for each, are confirmed against the OSRS Wiki and the dev client during the build. Until then, this design assumes no particular wording.
+- **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list, and the exact message for each, are confirmed against the OSRS Wiki and the dev client during the build. Until then, this design depends on only one wording: the "You catch an enormous…" message for the game's big fish (open question 1).
 - **Sizes:** pure luck. Each catch gets one random roll. The roll decides the tier, and then the size within that tier's slice of the species' range, so a higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
-- **Records per species:** biggest and smallest, each with date, tier and place caught.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the trophy wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
+- **Records per species:** biggest and smallest, each with date, tier and place caught. Only a new biggest catch of Keeper tier or better is celebrated. A species' first catch and new smallest catches update the trophy wall quietly, because both come often early on: a new player's first catch of every species would otherwise set off a chat line.
+- **A big fish** counts as one catch of its species, at Genuine tier, so it adds to that species' catch total and can be its biggest record.
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a celebrated record, the tier name in that line and on the trophy wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
 - **Units:** pounds and ounces, or kilograms (config).
 
 ### Tiers
@@ -41,21 +42,21 @@ The game already has real trophy fish. According to the OSRS Wiki ([Big bass](ht
 
 The plugin treats these as the real thing, never as one of its own rolls:
 - **Genuine is a tier of its own,** between Specimen and Monster. The game sets its rate, not the plugin: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size always falls above every Specimen and below every Monster, so the game's "enormous" fish beat every Keeper and Specimen, and only Monsters, Legends and Tall Tales outgrow them.
-- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The trophy wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
-- **The trophy wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
-- **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It also gets the full record celebration, plus a notification if those are switched on.
-- **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
-- **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and a dry-streak meter is the opposite of a good fishing story.
+- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than a Keeper (1 in 1,024) and 2.5 times as common as a Specimen (1 in 2,500), though it always outweighs them. The trophy wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
+- **The trophy wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed and run only while it's switched on; it doesn't guess at catches it didn't see.
+- **Bonzo always reacts in chat,** even when the big fish isn't a record and even with the record chat line switched off: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" When it is also a record, it gets the rest of the record celebration too, and a notification if those are switched on.
+- **Two at once** (Rada's blessing, spirit flakes): proposed as one entry per fish, but open question 2 confirms what message the extra fish produces and whether it can be a big fish.
+- **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are; that's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does. The Mounted shelf's count of catches since your last big fish is a plain tally of what already happened, with no odds or expected wait beside it.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
 
 ### The trophy wall panel
-The trophy wall lives in RuneLite's side panel, opened from its own sidebar button. It draws nothing over the game, adds no menu entries, and its only button that changes anything is "Reset trophy wall", which asks for confirmation first. It has two tabs:
-- **Trophy wall:** a card for each species with its records and how many of each tier you've caught. Species you haven't caught yet stay on the list, greyed out. Fish are grouped by fishing activity, so a later activity joins as a new section without a redesign.
+The trophy wall lives in RuneLite's side panel, opened from its own sidebar button. It draws nothing over the game, adds no menu entries, and its only button that changes anything is "Reset trophy wall", which asks for confirmation first and clears both tabs for the current account. It has two tabs:
+- **Trophy wall:** a card for each species with its records and how many of each tier you've caught. Species you haven't caught yet stay on the list, greyed out. Cards sort by Fishing level, most recent record or best tier. Fish are grouped by fishing activity, so a later activity joins as a new section without a redesign.
 - **Mounted shelf:** one entry per big fish, as described above.
 
 Bonzo speaks in two places:
 - **At the top of the panel,** a new line each time the panel opens. Switching tabs or sorting keeps the same line.
-- **In chat, on a new record** only. Ordinary catches get no chat line, so players catching hundreds of fish an hour see no chat spam.
+- **In chat,** only on a celebrated record (a new biggest catch of Keeper tier or better) or a Genuine big fish. Other catches get no chat line, so players catching hundreds of fish an hour see no chat spam.
 
 The panel's look and Bonzo's lines are designed in section 9, added in a follow-up PR once this idea is approved.
 
@@ -92,7 +93,7 @@ Against [docs/rules-reference.md](../rules-reference.md). Any "yes" stops the de
 
 ## 4. RuneLite rejected-features check
 - [ ] Is it on the rejected or not-considered list? **No, with one point for the reviewer.** The not-considered list includes "simulating content". We read that as faking game content, such as simulated raids or drops. This plugin adds a cosmetic number to real catches and never pretends something happened in the game. The design states it openly so the maintainer, and later Plugin Hub review, can judge.
-- [ ] Does it depend on a paid external service? **No.** No network at all.
+- [ ] Does it depend on a paid external service? **No.** The plugin makes no network calls.
 - [ ] Does it change core RuneLite UI or another plugin's settings? **No.** It adds its own side-panel button through `ClientToolbar`, the normal way for plugins, and touches no other settings.
 
 ## 5. Sensitive APIs it will need
@@ -104,27 +105,30 @@ Against [docs/rules-reference.md](../rules-reference.md). Any "yes" stops the de
 Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and the side panel (`ClientToolbar`) aren't on the sensitive list.
 
 ## 6. Data flows
-- Network: none.
+- Network: none from the plugin. RuneLite itself uploads config to its own servers when a player is logged into a RuneLite account, so the records travel with the rest of that player's RuneLite settings. They hold only fish weights, dates, counts and area names.
 - Files: none (records go through `ConfigManager`). The records are small, for about 20 species in all:
   - per species: the biggest and smallest catch, a catch count, and a count per tier
   - per big fish: the first catch, a count, and the species' catch count at the last one
-- Bonzo's line order: kept in memory only, never saved.
+- **How records are saved:** in batches, every few minutes and on logout, not on every catch. An AFK fisher catches a fish every few seconds, and each save could be uploaded. A client crash loses at most the last few minutes of counts.
+- **How records are laid out:** one config key per species, named by a fixed identifier that never changes with the display name, plus a version number from the first release, so a later version can convert old records without wiping anyone's trophy wall. This format is hard to change once players have records, so an ADR is planned to fix it before the build.
+- **Game modes:** RuneLite already keeps a separate profile for Leagues, Deadman and beta worlds, so catches there don't mix with a main account's records.
+- Kept in memory only, never saved: Bonzo's line order, and which "New record" badges you've already seen (so a badge can show again after the client restarts).
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
 - Config group: `silentframe-bonzos-trophy-wall`
-- Events it consumes, menu entries it changes, input it listens to: none. It listens (without consuming) to `ChatMessage` events of the game-message type, and ignores every other plugin's `ConfigChanged` events through `ConfigGroups.isOwn`.
+- Events it consumes, menu entries it changes, input it listens to: none. It listens (without consuming) to `ChatMessage` events of the type the catch messages really use: RuneLite's built-in fishing plugin reads them as `SPAM`, the filterable type, and the "enormous" messages are confirmed in the dev client (open question 1). It ignores every other plugin's `ConfigChanged` events through `ConfigGroups.isOwn`.
 - Outside text: the game's catch message is only matched against our species table. The plugin shows only its own species names, never the game's text, so no outside text reaches the screen. If a later version ever shows outside text, it goes through `SafeText`.
-- Client thread: catch handling is a table lookup and one random roll, so it never blocks. Saving records goes through `ConfigManager`, which writes in the background.
-- What happens when it's turned off mid-game: `PluginLifecycle` removes everything, including the panel button, the event subscriptions and any pending notification.
+- Client thread: catch handling is a table lookup and one random roll, so it never blocks. Records are saved in batches through `ConfigManager`, which writes in the background.
+- What happens when it's turned off mid-game: RuneLite removes the plugin's own event subscriptions itself, and `PluginLifecycle` removes everything the plugin registers by hand, including the panel button.
 
 ## 8. Open questions
-1. **Catch messages.** Do all standard catches announce themselves with a "You catch…" message, and does the plural form ("some shrimps") need special handling? The wiki already shows the wording varies: "You catch a raw bass." but "You catch a shark!". So every message is confirmed in the dev client before the species table is final.
-2. **Multiple fish at once.** Some methods give two fish in one action. Does each fish get its own roll? Proposed: yes, one roll per fish the message names.
+1. **Catch messages.** Do all standard catches announce themselves with a "You catch…" message, and does the plural form ("some shrimps") need special handling? The wiki already shows the wording varies: "You catch a raw bass." but "You catch a shark!". So every message is confirmed in the dev client before the species table is final, including the "enormous" ones the Genuine tier depends on, and which chat message type each arrives as.
+2. **Multiple fish at once.** Some methods give two fish in one action. Does each fish get its own roll? Proposed: yes, one roll per fish. Rada's blessing and spirit flakes may announce the extra fish with a message that doesn't start with "You catch…", so their messages, and whether the extra fish can be a big fish, are checked in the dev client.
 3. **Size ranges.** Real-world ranges suit real species; fantasy fish (lava eel, anglerfish, dark crab, sacred eel) need invented ones. Who signs off on the table: is a plausible range enough?
 4. **Fishing area names.** A small bundled table of fishing spots by map region, with "Unknown waters" for the rest. Is that enough, or should version 1 skip the place altogether?
 5. **"Simulating content."** Does the maintainer agree with the reading in section 4?
-6. **Bonzo's voice.** Bonzo is written as a grizzled old sea dog. The game gives him no backstory, so ours is told only as his own boasts ("or so he tells anyone within earshot"), never as fact, and it can't be mistaken for game lore. Lines in his voice are an old fisherman's tall tales ("Nobody's going to believe you. I barely believe you."): original writing, not quotes from the game. The panel has many lines, so it stays fresh; chat gets a line only on a new record, so it never becomes spam. The lines themselves are reviewed with the UI design in section 9.
+6. **Bonzo's voice.** Bonzo is written as a grizzled old sea dog. The game gives him no backstory, so ours is told only as his own boasts ("or so he tells anyone within earshot"), never as fact, and it can't be mistaken for game lore. Lines in his voice are an old fisherman's tall tales ("Nobody's going to believe you. I barely believe you."): original writing, not quotes from the game. The panel has many lines, so it stays fresh; chat gets a line only on a celebrated record or a Genuine big fish, so it never becomes spam. The lines themselves are reviewed with the UI design in section 9.
 
 ## 9. UI design
 Added in a follow-up PR once this design is approved, before any plugin code.
