@@ -74,7 +74,7 @@ It's all just for fun. The sizes exist only in the plugin, and nothing about you
 - **Sizes:** pure luck. Each catch gets one random roll. The roll decides the tier, and then the size within that tier's slice of the species' range, so a higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
 - **Records per species:** biggest and smallest, each with date, tier and place caught. Only a new biggest catch of Keeper tier or better is celebrated. A species' first catch and new smallest catches update the trophy wall quietly, because both come often early on: a new player's first catch of every species would otherwise set off a chat line.
 - **A big fish** counts as one catch of its species, at Genuine tier, so it adds to that species' catch total and can be its biggest record.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a celebrated record, his chat line for a Genuine big fish (a separate switch, on by default), the tier name in his lines and on the trophy wall, the panel highlight, and a RuneLite notification for every Genuine, Monster and rarer catch, whether or not it's a record.
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a celebrated record, his chat line for a Genuine big fish (a separate switch, on by default), the tier name at the end of his chat lines (the panel always shows tiers), the panel highlight, and a RuneLite notification for every Genuine, Monster and rarer catch, whether or not it's a record.
 - **Units:** pounds and ounces, or kilograms (config).
 
 ### Tiers
@@ -99,7 +99,7 @@ The plugin treats these as the real thing, never as one of its own rolls:
 - **Genuine is a tier of its own,** between Specimen and Monster. The game sets its rate, not the plugin: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size always falls above every Specimen and below every Monster, so the game's "enormous" fish beat every Keeper and Specimen, and only Monsters, Legends and Tall Tales outgrow them.
 - **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than a Keeper (1 in 1,024) and 2.5 times as common as a Specimen (1 in 2,500), though it always outweighs them. The trophy wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
 - **The trophy wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed and run only while it's switched on; it doesn't guess at catches it didn't see.
-- **Bonzo reacts in chat to every big fish,** even when it isn't a record: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" This line has its own switch, on by default, separate from the record chat line. A big fish that is also a record gets the rest of the record celebration too. Like every Genuine catch, it sends a notification if notifications are switched on.
+- **Bonzo reacts in chat to every big fish,** even when it isn't a record: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" This line has its own switch, on by default, separate from the record chat line. A big fish that is also a record still sends just this one chat line, decided by this switch alone, and gets the rest of the record celebration (the panel highlight and the "New record" badge). Like every Genuine catch, it sends a notification if notifications are switched on.
 - **Two at once** (Rada's blessing, spirit flakes): proposed as one entry per fish, but open question 2 confirms what message the extra fish produces and whether it can be a big fish.
 - **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are; that's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does. The Mounted shelf's count of catches since your last big fish is a plain tally of what already happened, with no odds or expected wait beside it.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
@@ -113,7 +113,7 @@ Bonzo speaks in two places:
 - **At the top of the panel,** a new line each time the panel opens. Switching tabs or sorting keeps the same line.
 - **In chat,** only on a celebrated record (a new biggest catch of Keeper tier or better) or a Genuine big fish. Other catches get no chat line, so players catching hundreds of fish an hour see no chat spam.
 
-The panel's look and Bonzo's lines are designed in section 9, added in a follow-up PR once this idea is approved.
+The panel's look and Bonzo's lines are designed in section 9.
 
 ### Planned for later (not in version 1)
 - **Bonzo's weekly contest:** a featured species and target weight each week, computed from the date alone, so every player sees the same contest with no server and no network.
@@ -167,7 +167,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 - **How records are saved:** in batches, not on every catch: every few minutes, on logout, when the plugin is switched off, when the client closes, and before RuneLite switches to another account's profile (for example a hop to a Leagues world). Each pending batch belongs to the profile it was caught under, so it's never written into another. An AFK fisher catches a fish every few seconds, and each save could be uploaded. Only a client crash can lose counts: at most the last few minutes.
 - **How records are laid out:** one config key per species, named by a fixed identifier that never changes with the display name, plus a version number from the first release, so a later version can convert old records without wiping anyone's trophy wall. This format is hard to change once players have records, so an ADR is planned to fix it before the build.
 - **Game modes:** RuneLite already keeps a separate profile for Leagues, Deadman and beta worlds, so catches there don't mix with a main account's records.
-- Kept in memory only, never saved: Bonzo's line order, and the "New record" badges. A badge marks a record set during this client session that you haven't yet seen in the panel; records set before a restart show without one.
+- Kept in memory only, never saved: Bonzo's line order, and the "New record" badges. A badge marks a celebrated record set during this client session that you haven't yet seen in the panel; records set before a restart show without one.
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
@@ -186,4 +186,174 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 6. **Bonzo's voice.** Bonzo is written as a grizzled old sea dog. The game gives him no backstory, so ours is told only as his own boasts ("or so he tells anyone within earshot"), never as fact, and it can't be mistaken for game lore. Lines in his voice are an old fisherman's tall tales ("Nobody's going to believe you. I barely believe you."): original writing, not quotes from the game. The panel has many lines, so it stays fresh; chat gets a line only on a celebrated record or a Genuine big fish, so it never becomes spam. The lines themselves are reviewed with the UI design in section 9.
 
 ## 9. UI design
-Added in a follow-up PR once this design is approved, before any plugin code.
+This section adds the look of the panel and Bonzo's lines to the design approved above. The behaviour in section 1 still applies; this section only adds detail.
+
+### The panel
+The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins. The sketches below aren't to scale, and their numbers are only examples: version 1 covers about 20 species.
+
+**The Trophy wall tab** (the default):
+
+```
++--------------------------------------+
+| (icon) Bonzo's Trophy Wall           |
+| .................................... |
+| :              Bonzo               : |
+| :  "Patience is just waiting with  : |
+| :       a rod in your hand."       : |
+| :..................................: |
+| 7 of 9 species . best: Monster       |
+| shark . 4 Genuine                    |
++------------------+-------------------+
+|  [Trophy wall]   | Mounted shelf     |
++------------------+-------------------+
+| Sort by  [ Fishing level        v ]  |
+|                                      |
+| v Standard fishing            7 of 9 |
+| [shark] Shark             New record |
+|         1,302 caught                 |
+| Biggest        3 Apr . Fishing Guild |
+| 412 lb 7 oz                  Monster |
+| Smallest                  61 lb 2 oz |
+| Keeper    2  Specimen 1  Genuine 2   |
+| Monster   1  Legend   0  Tall Tale 0 |
+|                                      |
+| [lobster] Lobster                    |
+|           844 caught                 |
+| ...                                  |
+|                                      |
+| [crab] Dark crab                     |
+|        Fishing level 85              |
+|                                      |
+|       ( Reset trophy wall )          |
++--------------------------------------+
+```
+
+**The Mounted shelf tab:**
+
+```
++--------------------------------------+
+|   Trophy wall    | [Mounted shelf]   |
++------------------+-------------------+
+| Standard fishing       2 of 3 landed |
+| +----------------------------------+ |
+| | ( big  )  [ Big bass ]           | |
+| | ( bass )  Genuine x2             | |
+| |           First on 2 Feb         | |
+| +----------------------------------+ |
+| 311 bass caught since your last      |
+|                                      |
+| +----------------------------------+ |
+| | ( big  )  [ Big swordfish ]      | |
+| | ( sword)  Still out there...     | |
+| +----------------------------------+ |
+|                                      |
+| ...                                  |
++--------------------------------------+
+```
+
+How it behaves:
+- **Header:** the plugin's name, one of Bonzo's lines (see "Bonzo's lines" below), and a one-line summary: species caught, your best tier, and how many Genuine big fish you've landed.
+- **Sections by fishing activity.** Each section has a heading you can fold shut, with a count of the species you've caught in it. Version 1 has one section, Standard fishing. A later activity adds its fish to the plugin's species table under a new section name, and both tabs pick it up with no layout changes. An activity with no real big fish has no section on the Mounted shelf.
+- **Species cards:** one per species, with its item icon, catches so far, and a **New record** badge when it has one. Below that, each value sits on a line with its label:
+  - **Biggest:** the date and fishing area, then the weight in large type, with its tier beside it.
+  - **Smallest:** the weight.
+  - **The tier ladder:** how many of each tier you've caught, with every tier always in the same place, so cards are easy to compare. Tiers you haven't caught yet stay dimmed. Species with no real big fish keep an empty, dimmed Genuine slot, so every tier sits in the same place on every card. Ordinary isn't on the ladder: it's every catch that isn't a higher tier.
+- **Tier colours** run from plain white for Keeper up to a gold Tall Tale. The tier is always written out as a word, so the colour is never the only signal. The frame around a species' icon takes the colour of its best tier.
+- **New record** marks a celebrated record (a new biggest catch of Keeper tier or better) set during this client session that you haven't yet seen in the panel (section 6). It's the panel highlight from section 1, so it follows that switch. A species' first catch and new smallest catches never get one.
+- **Species not yet caught** show as a greyed-out outline with the Fishing level they need.
+- **Sort by:** Fishing level (the default), most recent record, or best tier, within each section.
+- **Mounted shelf:** one wooden plaque per big fish: the fish on an oval mount, a brass nameplate, the count and the date of the first one, with your catches of that species since your last one underneath. Big fish you haven't caught show as a dark outline with "Still out there...".
+- **Reset trophy wall** sits at the end of the Trophy wall list, not fixed on screen, because a button that wipes everything shouldn't always be in view. It asks for confirmation inside the panel ("Clear it" or "Keep it").
+- **Empty panel** (nothing caught yet): every species shows as an outline, and Bonzo's lines come from a small set for new anglers.
+
+### The look
+The look borrows from the game without making new art. Under the repo's art rule, the only art we make is the sidebar icon; everything else is the game's own images, loaded from the client while it runs, or RuneLite's standard UI.
+- **Bonzo's line** sits in a box styled like the game's chatbox: the game's own parchment chatbox background, his name in the dark red the game uses for NPC names, and his words centred in black, inside quotation marks.
+- **The plaques** use the game's own wooden interface backgrounds, with bevelled edges like the game's interface: lighter at the top and left, darker at the bottom and right. The mount behind each fish is bevelled the other way, so it looks set into the wood.
+- **Fish icons** come from `ItemManager`, and the chatbox and wood backgrounds from `SpriteManager`, so the plugin bundles no Jagex art. Which sprites suit each element will be confirmed in the dev client; where none fits, plain colours with bevelled edges stand in.
+
+### Sidebar icon
+A 16 by 16 pixel-art icon of a green bass on a silver hook, drawn in the game's style and shipped with the plugin. It's the one piece of art the plugin makes. A hook, not a trophy, so it can't be mistaken for the Hiscores plugin's icon. It's drawn at the sidebar's exact size, so it stays sharp, and it shows from the moment RuneLite starts.
+
+### Bonzo's lines
+Every line is our own writing in Bonzo's voice: an old sea dog's tall tales, set in Gielinor. His past is only ever his own claims.
+
+**In chat,** each line starts with the plugin's tag in its own colour, so it can't be mistaken for the game's text or real NPC speech. Bonzo's reaction comes first, then the catch: its weight, its species and its tier. For example: `[Trophy Wall] Bonzo: Somebody fetch a bigger net. And a witness. 412 lb 7 oz shark, Monster.`
+
+One reaction per celebrated tier, and one for a Genuine big fish:
+
+| Celebrated record or catch | Bonzo says |
+|---|---|
+| Keeper | That's a keeper, that is. |
+| Specimen | Now THAT'S a Specimen! |
+| Genuine big fish, record or not | A real whopper! Get it to the taxidermist in Canifis before it shrinks! |
+| Monster | Somebody fetch a bigger net. And a witness. |
+| Legend | Saw one like that off Karamja once. Nobody believed me either. |
+| Tall Tale | Nobody's going to believe you. I barely believe you. |
+
+Switching off the tier name (section 1) drops the tier from the end of the line and nothing else: his reaction stays as written, and the panel always shows tiers.
+
+**In the panel header,** a new line each time the panel opens. Switching tabs, sorting or folding a section keeps the same one. The lines are drawn in a shuffled order, and none repeats until every line has been used. The order lives in memory only: after the client restarts, a new shuffle starts. A line's condition is checked when it's drawn, so a line that no longer fits is skipped, and a line that starts to fit joins the shuffle at a random place among the lines not yet shown. The pool mixes two kinds of line; a third set stands in for the whole pool while the trophy wall is empty, and the normal shuffle starts with the first catch.
+
+General lines fit any player:
+
+1. Every fish has a story. Most of them are short.
+2. Forty years at sea, and the shrimp never got any bigger.
+3. Mind your fingers. The Duke had cousins.
+4. Nobody believes a fisherman. That's why I keep the scales.
+5. Back in my day we weighed fish with a bucket and an honest face. I had the bucket.
+6. A calm sea never made a good story.
+7. The Karamja gale took my boots, my hat and my best harpoon. Never did find the boots.
+8. Wet boots, full net. That's a good day.
+9. I don't round up. The fish do that on their own, given time.
+10. The Port Sarim gulls know my name. They don't say it kindly.
+11. Ever seen a shark smile? I have. Didn't care for it.
+12. Patience is just waiting with a rod in your hand.
+13. The scales don't lie. I might. The scales don't.
+14. I'd tell you about the one that got away, but it's still getting away.
+15. Salt in the beard, sand in the boots. Wouldn't have it any other way.
+16. I judged a contest once where the winning entry was a boot. Big boot, mind.
+17. They call it a rocking chair. I call it a crow's nest with no view.
+18. Reel steady. Fish can smell panic.
+19. The sea gives and the sea takes. Mostly it takes my lunch.
+20. You'll know a Monster when you see one. It'll be looking back.
+21. Never trust a fish that's too easy to catch.
+22. Sharpen your harpoon, mind your feet, and never name the fish.
+23. I named a fish once. We're still not speaking.
+24. Some days the fish win. Don't tell them I said so.
+25. Count your catch twice: once for the bank, once for the story.
+26. Good knots, dry tinder, and somebody to tell. That's all an angler needs.
+27. Every whopper starts out as a tiddler with ambition.
+28. Steady hands, a patient heart and salty language. Two out of three will do.
+29. Don't let the gulls see your catch. They talk.
+30. Rain's the best fishing weather. The fish can't tell you're wet.
+31. I've seen fish fly. Well. Jump. Very high, mind.
+32. Hemenster was a fine contest, once the carp started biting.
+33. A lobster once pinched my pipe. Smoked it, too, I'd wager.
+34. The trick to a big catch is a long line and a short memory.
+35. Barnacles on the boat, stories in the bucket.
+36. Old sea dogs don't retire. We just drift closer to the shore.
+37. Fish don't care how many you've caught. Neither do I. Show me the big one.
+38. Some anglers fish for supper. Some fish for glory. You look like a supper sort. For now.
+39. There's a fish out there with your name on it. Fins crossed it's a big one.
+40. I could tell you how to catch a Legend. Trouble is, nobody knows. Not even me.
+
+Lines built from your records keep the pool fresh even after every general line has been seen, because they change as the trophy wall grows. Each one joins the pool only when it fits. The words in angle brackets come from your records. The species table holds a singular and a plural name for each species ("shark" and "sharks", "bass" and "bass"), and each line uses whichever its count needs:
+
+| Line | Joins the pool when |
+|---|---|
+| \<count\> \<species, plural\> and counting. The sea's starting to notice you. | always, for your most-caught species, once it passes 1 |
+| That \<weight\> \<species\>? I've told that one twice already. It's grown a pound each time. | your best record is Specimen or higher |
+| A \<tier\> \<species\>! I've seen bigger. Once. I think. | you have a "New record" badge you haven't seen yet |
+| No \<big fish\> yet? They're shy. Or clever. Probably clever. | a big fish is still missing from the Mounted shelf |
+| \<count\> \<species, plural\> landed since your last big one. That's a lot of suppers. | you've landed at least one big fish |
+| No \<species, plural\> on the trophy wall yet. They've heard about you. | a species in the plugin is still uncaught |
+
+Lines for an empty trophy wall replace the pool until the first catch:
+
+1. Well? Those fish won't catch themselves.
+2. An empty wall. I've seen emptier. Not many.
+3. Grab a net. I'll grab the scales.
+4. Every legend starts with a shrimp.
+
+New lines can be added at any time, since each one is a single entry in the plugin's list. Every new line follows the same rules: Bonzo's voice, set in Gielinor, and his past only ever as his own claims.
