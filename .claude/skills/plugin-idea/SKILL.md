@@ -10,7 +10,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
 ## Steps
 1. **Understand the idea.** Ask what the player would see and when it helps, until you can write section 1 of the template in a few sentences. Agree on a lowercase-kebab-case name. Section 1 opens with the player's hook (what they'll experience and why they'd want it), not a restatement of the request.
 
-2. **Search for prior art before anything else.** Search all three sources and record the exact URLs:
+2. **Search for existing plugins before anything else.** Search all three sources and record the exact URLs:
    - https://runelite.net/plugin-hub: search the idea's key words and likely tags.
    - https://github.com/runelite/plugin-hub/tree/master/plugins: descriptor file names. For a likely match, open the descriptor file, follow its `repository=` link, and read that plugin's README.
    - https://github.com/runelite/runelite/tree/master/runelite-client/src/main/java/net/runelite/client/plugins: RuneLite's built-in plugins, which players already have.
@@ -30,11 +30,11 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
    - Open a PR whose description uses `.github/pull_request_template.md` plus two extra sections, in this order:
      1. **The pitch**, a new first section (see "Writing the pitch" below).
      2. The template's **In plain words**: what the PR adds, and every feature the pitch mentions, one plain line each, with no jokes. Define any term the pitch coins. Test: if the pitch were deleted, this section alone still describes the whole plugin.
-     3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
+     3. **Existing plugins and rules**, a new section: the search for existing plugins and the rules check, briefly, for the reviewer.
      4. The template's remaining sections.
    - Keep the pitch and In plain words about the plugin, as a player would meet it. Leave out:
      - how the idea was arrived at: research steps, rejected candidates, the original request
-     - our own working rules: "never as fact", "our own writing, not a quote", "because the design gate comes first", or compliance lists of what the plugin doesn't touch. These belong in the design doc and in Prior art and rules, where the reviewer checks them.
+     - our own working rules: "never as fact", "our own writing, not a quote", "because the design gate comes first", or compliance lists of what the plugin doesn't touch. These belong in the design doc and in Existing plugins and rules, where the reviewer checks them.
    - **Check the layout** of the design doc and the PR description before publishing, and again after every edit:
      - a blank line before and after every table (without it, the next paragraph renders as an extra table row)
      - no tables or extra paragraphs nested inside list items; give them their own heading instead
@@ -45,6 +45,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
 
 7. **UI design, in a follow-up PR.** Only after the idea PR merges, and only if the plugin has a UI (a panel, an overlay, or lines a character speaks):
    - Fill in section 9 of the same design doc, on a branch `docs/design-<plugin-name>-ui`: sketches of each view, how it behaves, the look, the icon, and any character's lines in full.
+   - Follow the art rule in `CLAUDE.md`: no AI-generated art except the pixel-art sidebar icon. Build the look from the game's own images and RuneLite's standard UI.
    - Same check command, same PR template and the same layout check. The pitch isn't repeated; In plain words says what the UI adds.
    - A mockup may help the review. Link it only if the reviewer can open it.
    - Plugin code waits until this PR merges too.

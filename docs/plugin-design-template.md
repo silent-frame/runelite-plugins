@@ -12,7 +12,7 @@ Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any
 ## 1. What it does, for players
 One paragraph: the problem it solves and what the player sees.
 
-## 2. Prior art: does this already exist?
+## 2. Existing plugins: does this already exist?
 Search all three, and record what you searched for and the exact links you found:
 - [ ] Plugin Hub listing: https://runelite.net/plugin-hub (search by name and by tags)
 - [ ] Plugin Hub descriptor files: https://github.com/runelite/plugin-hub/tree/master/plugins

@@ -18,7 +18,7 @@ This repo is public. Two people work in it with Claude Code: a maintainer, and a
    - anything that evades or probes Jagex's anti-cheat
 
    If a request leans that way, say so plainly and stop.
-3. **Don't recreate existing plugins.** If the prior-art search finds a plugin that does the same thing, report it with its exact link and stop.
+3. **Don't recreate existing plugins.** If the search for existing plugins finds one that does the same thing, report it with its exact link and stop.
 4. **Never weaken a check to get a pass.** Don't do any of these:
    - edit `config/hub-rules/`, `config/leak-check/` or the build-logic checks
    - add a `sensitive-apis.txt` entry without a real reason
@@ -42,6 +42,7 @@ This repo is public. Two people work in it with Claude Code: a maintainer, and a
   - Never consume input or menu events that aren't ours.
   - Never block the client thread.
 - Use the injected `OkHttpClient`, `Gson` and `ScheduledExecutorService`. Never create your own.
+- **Art:** never generate art with AI. The one exception is the plugin's pixel-art sidebar icon, which must stay true to Old School RuneScape's style. Everything else a plugin shows uses the game's own images, loaded from the client while it runs (for example `ItemManager` and `SpriteManager`), or RuneLite's standard UI.
 
 ## Commands
 - **Check command:** `.\tools\Invoke-Gradle.ps1 check`. Run it before every commit. If `tools/` changed, also run `Invoke-Pester -Path tools\tests`.
