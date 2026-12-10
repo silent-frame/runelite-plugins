@@ -1,0 +1,51 @@
+# Every file git would commit must match one of these regexes, or verifyNoLeaks fails.
+# Adding a line here is a reviewed decision: say why in the PR. See docs/decisions/0007-leak-prevention.md.
+
+# Repo root
+^\.gitignore$
+^\.gitattributes$
+^\.editorconfig$
+^(README|CONTRIBUTING|SECURITY|CLAUDE)\.md$
+^LICENSE$
+
+# Claude Code: shared permission rules and skills (settings.local.json stays personal and ignored)
+^\.claude/settings\.json$
+^\.claude/skills/[a-z0-9-]+/SKILL\.md$
+
+# GitHub
+^\.github/workflows/[a-z0-9-]+\.yml$
+^\.github/CODEOWNERS$
+^\.github/pull_request_template\.md$
+^\.github/dependabot\.yml$
+
+# Docs (plans, transcripts and scratch notes never belong here)
+^docs/[a-z0-9-]+\.md$
+^docs/(decisions|designs|learning)/[a-z0-9-]+\.md$
+
+# PowerShell tools and their Pester tests
+^tools/[A-Za-z-]+\.ps1$
+^tools/tests/[A-Za-z-]+\.Tests\.ps1$
+
+# Gradle
+^(settings|build)\.gradle$
+^gradle\.properties$
+^gradlew(\.bat)?$
+^gradle/wrapper/gradle-wrapper\.(jar|properties)$
+^gradle/verification-metadata\.xml$
+^build-logic/(settings|build)\.gradle$
+^build-logic/src/(main|test)/java/[A-Za-z0-9/]+\.java$
+^config/(hub-rules|leak-check)/[a-z0-9-]+\.txt$
+^config/hub-standard-build/standard-build\.gradle$
+
+# Shared code
+^commons/build\.gradle$
+^commons/src/(main|test)/java/[A-Za-z0-9/]+\.java$
+
+# Plugin template (file names hold __TOKENS__)
+^templates/plugin/[A-Za-z0-9_./-]+$
+
+# Plugins
+^plugins/README\.md$
+^plugins/[a-z0-9-]+/(build\.gradle|runelite-plugin\.properties|README\.md|CHANGELOG\.md|LICENSE|icon\.png|sensitive-apis\.txt)$
+^plugins/[a-z0-9-]+/src/(main|test)/java/[A-Za-z0-9/]+\.java$
+^plugins/[a-z0-9-]+/src/(main|test)/resources/[A-Za-z0-9_./-]+$

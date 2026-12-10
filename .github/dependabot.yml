@@ -1,0 +1,8 @@
+# Updates the commit SHAs our CI actions are pinned to, once a month (ADR 0006).
+# Gradle dependencies are bumped by hand, together with gradle/verification-metadata.xml (ADR 0004).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

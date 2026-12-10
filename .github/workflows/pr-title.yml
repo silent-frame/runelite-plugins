@@ -1,0 +1,42 @@
+# Checks the PR title format. A squash merge turns the title into the commit subject on main (CONTRIBUTING.md,
+# "Commit messages and PR titles"). Separate from check.yml so editing a title doesn't rerun the Gradle check.
+# See docs/decisions/0006-ci-budget-and-hardening.md.
+name: pr-title
+
+on:
+  # synchronize: a new push needs its own result, or a required check would wait forever.
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+# Needs no access to the repo: it reads only the title from the event, and checks out nothing.
+permissions: {}
+
+concurrency:
+  group: pr-title-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Title is a conventional commit
+        env:
+          # Anyone opening a PR writes its title. Passed as an environment variable, it stays data; pasted into
+          # the script with ${{ }}, it could run commands (script injection).
+          TITLE: ${{ github.event.pull_request.title }}
+        # The title is never printed: a line starting with "::" would be read as a workflow command.
+        run: |
+          types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+          problems=''
+          if [ "${#TITLE}" -gt 72 ]; then problems="$problems
+          - It's longer than 72 characters."; fi
+          if ! printf '%s' "$TITLE" | grep -Eq "^($types)(\([a-z0-9-]+\))?!?: [a-z0-9]"; then problems="$problems
+          - It doesn't start with type(scope): and a lowercase summary, for example: fix(loot-notes): keep notes after logout"; fi
+          case "$TITLE" in *.) problems="$problems
+          - It ends with a period."; esac
+          if [ -n "$problems" ]; then
+            echo "The PR title needs fixing (CONTRIBUTING.md, \"Commit messages and PR titles\"):$problems"
+            exit 1
+          fi
+          echo "PR title format is OK."

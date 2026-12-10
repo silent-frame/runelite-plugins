@@ -1,0 +1,4 @@
+# Sensitive APIs this plugin uses, each with the reason it needs it. Checked by verifyHubRules.
+# The list of sensitive APIs and why each is sensitive: config/hub-rules/sensitive.txt.
+# Format: pattern | why this plugin needs it (at least 20 characters)
+# Every line here is read in review, so keep it short and honest. An entry nothing uses fails the build.

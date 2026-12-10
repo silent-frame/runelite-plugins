@@ -1,0 +1,4 @@
+// Shared code. Not shipped as a library: syncCommons copies it into each plugin. See ADR 0003.
+plugins {
+	id 'silentframe.java-conventions'
+}

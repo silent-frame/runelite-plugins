@@ -1,0 +1,51 @@
+# APIs a plugin may use only when its sensitive-apis.txt lists them with a reason. Checked by verifyHubRules.
+# Each entry gets read in review against Jagex's rules and docs/security-model.md.
+# Format: pattern | reason | source   (same pattern syntax as disallowed.txt)
+#
+# Sources:
+#   wiki   = https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features
+#   jagex  = https://secure.runescape.com/m=news/third-party-client-guidelines?oldschool=1
+#   ours   = docs/security-model.md
+
+# --- Actions that reach the game server ---
+net/runelite/api/Client.menuAction | Sends actions to the server; Plugin Hub accepts one narrow use only | wiki
+net/runelite/api/Client.runScript | Runs client scripts; some send server actions | wiki
+net/runelite/api/Client.hopToWorld | Restricted API: manual Plugin Hub review | wiki
+*.setCanSendPackets | Restricted API: manual Plugin Hub review | wiki
+net/runelite/api/Client.createMenuEntry | New menu entries must never send server actions | jagex
+net/runelite/api/Client.setMenuEntries | Reordering or removing menu entries can break rules and other plugins | jagex
+net/runelite/api/Menu.setMenuEntries | Reordering or removing menu entries can break rules and other plugins | jagex
+net/runelite/api/Menu.createMenuEntry | New menu entries must never send server actions | jagex
+net/runelite/api/MenuEntry.set* | Changing menu entries other plugins also see; PvP attack options are off limits | jagex
+
+# --- Changing client state or interfaces ---
+net/runelite/api/Client.set* | Changes shared client state (camera, vars, menus, game state) | ours
+net/runelite/api/widgets/Widget.setHidden | Unhiding interface components is forbidden by Jagex | jagex
+net/runelite/api/widgets/Widget.setOriginal* | Moving or resizing click zones is forbidden by Jagex | jagex
+net/runelite/api/widgets/Widget.setForced* | Moving or resizing click zones is forbidden by Jagex | jagex
+net/runelite/client/ui/ClientUI | Changing the client window is a rejected feature | wiki
+java/awt/Window.set* | Changing the client window is a rejected feature | wiki
+java/awt/Frame.set* | Changing the client window is a rejected feature | wiki
+
+# --- Input and events other plugins also receive ---
+net/runelite/client/input/KeyManager.register* | Keyboard listeners must not swallow keys other plugins need | ours
+net/runelite/client/input/MouseManager.register* | Mouse listeners must not swallow clicks other plugins need | ours
+java/awt/event/*.consume | Consuming input hides it from the game and other plugins | ours
+net/runelite/api/events/*.consume | Consuming an event (e.g. a menu click) changes what the player's click does | jagex
+net/runelite/client/eventbus/EventBus.post | Posting events other plugins react to can spoof client state | ours
+
+# --- Data leaving the plugin ---
+okhttp3/* | Network access: needs an ADR, HTTPS, listed hosts and a Plugin Hub warning | wiki
+java/nio/file/* | File access outside ConfigManager | wiki
+net/runelite/client/util/Filepath* | Restricted API: manual Plugin Hub review | wiki
+net/runelite/api/Client.getUsername | The login name is personal data | ours
+net/runelite/api/Client.getAccountHash | Account identifiers are personal data | ours
+java/awt/datatransfer/Clipboard.setContents | Writing the clipboard replaces what the user copied | ours
+
+# --- Settings and threads ---
+net/runelite/client/config/ConfigManager.setConfiguration | Must only write this plugin's own config group | wiki
+net/runelite/client/config/ConfigManager.unsetConfiguration | Must only remove this plugin's own config group's keys | wiki
+net/runelite/client/config/ConfigManager.setRSProfileConfiguration | Must only write this plugin's own config group | wiki
+net/runelite/client/config/ConfigManager.unsetRSProfileConfiguration | Must only remove this plugin's own keys | wiki
+java/lang/Thread.<init> | Use the client's injected ScheduledExecutorService instead of new threads | ours
+java/util/concurrent/Executors | Use the client's injected ScheduledExecutorService instead of new pools | ours

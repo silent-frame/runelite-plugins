@@ -1,0 +1,4 @@
+# The only commit author and committer emails CI accepts, one per line: each contributor's GitHub noreply
+# address. noreply@github.com (GitHub's own squash merges) is always accepted.
+# Adding an address is a reviewed change. See docs/decisions/0007-leak-prevention.md.
+367153568+shell-warden@users.noreply.github.com

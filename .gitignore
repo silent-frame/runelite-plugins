@@ -1,0 +1,38 @@
+# Build output. Anchored to the folders Gradle builds in, because a bare "build/" would also
+# ignore Java packages named "build" (build-logic's own package is one).
+/build/
+/build-logic/build/
+/commons/build/
+/plugins/*/build/
+.gradle/
+out/
+*.class
+
+# Portable build tools (tools/Install-Toolchain.ps1), see ADR 0004
+.toolchain/
+
+# Personal, never committed (see ADR 0007)
+.local/
+.leakcheck-local.txt
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets: never committed
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_*
+credentials.properties
+
+# Logs can contain your RuneLite login name
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

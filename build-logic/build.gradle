@@ -1,0 +1,37 @@
+// Our own Gradle tasks: the repo's safety checks and plugin scaffolding. See docs/decisions/0003-vendored-commons.md
+// and docs/security-model.md for what each check enforces.
+plugins {
+	id 'java-gradle-plugin'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release.set(11)
+	options.compilerArgs.addAll(['-Xlint:all', '-Werror'])
+}
+
+dependencies {
+	testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.named('test') {
+	// Tests read the real rule files in ../config, so they test what the build enforces.
+	systemProperty 'repoRoot', rootDir.parentFile.absolutePath
+}
+
+gradlePlugin {
+	plugins {
+		javaConventions {
+			id = 'silentframe.java-conventions'
+			implementationClass = 'silentframe.build.JavaConventionsPlugin'
+		}
+		runelitePlugin {
+			id = 'silentframe.runelite-plugin'
+			implementationClass = 'silentframe.build.RunelitePluginPlugin'
+		}
+		repoChecks {
+			id = 'silentframe.repo-checks'
+			implementationClass = 'silentframe.build.RepoChecksPlugin'
+		}
+	}
+}

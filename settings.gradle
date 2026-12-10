@@ -1,0 +1,34 @@
+pluginManagement {
+	// Our own Gradle tasks live in build-logic/, built from source in this repo.
+	includeBuild('build-logic')
+}
+
+dependencyResolutionManagement {
+	// Projects can't add their own repositories, so every download comes from the two below.
+	repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+	repositories {
+		// net.runelite artifacts only from RuneLite's repo, and nothing else from it, so a look-alike
+		// package on Maven Central can't stand in for a RuneLite one.
+		exclusiveContent {
+			forRepository {
+				maven {
+					name = 'runelite'
+					url = 'https://repo.runelite.net'
+				}
+			}
+			filter {
+				includeGroupByRegex 'net\\.runelite.*'
+			}
+		}
+		mavenCentral()
+	}
+}
+
+rootProject.name = 'runelite-plugins'
+
+include 'commons'
+
+// Each folder under plugins/ is one plugin.
+file('plugins').listFiles()?.findAll { it.isDirectory() }?.sort()?.each { dir ->
+	include "plugins:${dir.name}"
+}

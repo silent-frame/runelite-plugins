@@ -1,0 +1,95 @@
+# APIs our plugins must never use. Checked by the verifyHubRules Gradle task on compiled classes.
+# Format: pattern | reason | source
+# Pattern without a dot = any use of a class; with a dot = one member; '*' matches anything. See ApiRule.java.
+#
+# Sources:
+#   wiki   = https://github.com/runelite/runelite/wiki/Rejected-or-Rolled-Back-Features
+#   hub    = https://github.com/runelite/plugin-hub-tooling/blob/master/package/src/main/resources/net/runelite/pluginhub/packager/disallowed-apis.txt
+#   ours   = docs/security-model.md (stricter than Plugin Hub, for coexistence with other plugins)
+
+# --- Reflection and runtime code loading ---
+java/lang/reflect/* | Reflection is forbidden on Plugin Hub | wiki
+java/lang/Class.forName | Reflection: loads classes by name | wiki
+java/lang/Class.getDeclared* | Reflection: reads private members | wiki
+java/lang/Class.getMethod* | Reflection: finds methods by name | wiki
+java/lang/Class.getField* | Reflection: finds fields by name | wiki
+java/lang/Class.getConstructor* | Reflection: finds constructors | wiki
+java/lang/Class.newInstance | Reflection: creates objects by class | wiki
+java/lang/Class.getClassLoader | Class loaders allow loading code at runtime | wiki
+java/lang/ClassLoader | Loading code at runtime is forbidden | wiki
+java/net/URLClassLoader | Loading code at runtime is forbidden | wiki
+java/lang/invoke/MethodHandles.lookup | Method handle lookups are reflection by another name | wiki
+java/lang/invoke/MethodHandles.privateLookupIn | Method handle lookups are reflection by another name | wiki
+java/lang/invoke/MethodHandles$Lookup.find* | Method handle lookups are reflection by another name | wiki
+java/lang/invoke/MethodHandles$Lookup.unreflect* | Method handle lookups are reflection by another name | wiki
+javax/script/* | Script engines run code that isn't in the reviewed source | wiki
+java/lang/instrument/* | Instrumentation rewrites other code at runtime | ours
+
+# --- Native code, processes, the JVM itself ---
+java/lang/System.load | JNI: loads native code | wiki
+java/lang/System.loadLibrary | JNI: loads native code | wiki
+java/lang/System.getenv | Reading environment variables is forbidden | wiki
+java/lang/System.exit | Exiting would close the whole client and every other plugin | ours
+java/lang/System.setSecurityManager | Changes JVM-wide behavior for every plugin | ours
+java/lang/System.setProperty | Changes JVM-wide settings shared by every plugin | ours
+java/lang/Runtime | Runtime is forbidden (processes, exit, native code) | wiki
+java/lang/ProcessBuilder | Running other programs is forbidden | wiki
+java/lang/Process | Running other programs is forbidden | wiki
+java/lang/ProcessHandle | Inspecting or controlling other programs is forbidden | wiki
+java/lang/management/* | java.lang.management is forbidden | wiki
+sun/* | JDK internals: unsupported and able to bypass every other rule | ours
+jdk/internal/* | JDK internals: unsupported and able to bypass every other rule | ours
+com/sun/jna/* | JNA: native code | wiki
+
+# --- Threads (the client thread and shared executor belong to everyone) ---
+java/lang/Thread.sleep | Thread.sleep is forbidden; it blocks a thread other plugins share | wiki
+java/lang/Thread.interrupt | Thread.interrupt is forbidden | wiki
+java/lang/Thread.stop | Stopping threads can corrupt client state | ours
+java/lang/Thread.setDefaultUncaughtExceptionHandler | Replaces the client-wide error handler | ours
+
+# --- Files (use ConfigManager; Filepath is reviewed separately) ---
+java/io/File.<init> | java.io file access is forbidden; use ConfigManager or RuneLite's Filepath | wiki
+java/io/FileInputStream | java.io file access is forbidden | wiki
+java/io/FileOutputStream | java.io file access is forbidden | wiki
+java/io/FileReader | java.io file access is forbidden | wiki
+java/io/FileWriter | java.io file access is forbidden | wiki
+java/io/RandomAccessFile | java.io file access is forbidden | wiki
+java/io/ObjectInputStream | Java deserialization can run attacker-chosen code | ours
+
+# --- Network (only the client's injected OkHttpClient is allowed, and it is sensitive) ---
+java/net/HttpURLConnection | Only the client's OkHttp is allowed | wiki
+java/net/URLConnection | Only the client's OkHttp is allowed | wiki
+java/net/URL.openConnection | Only the client's OkHttp is allowed | wiki
+java/net/URL.openStream | Only the client's OkHttp is allowed | wiki
+java/net/http/* | java.net.http is forbidden; only the client's OkHttp is allowed | wiki
+java/net/Socket | Raw sockets bypass the reviewed HTTP path | ours
+java/net/ServerSocket | Opening ports on the user's PC is never needed | ours
+java/net/DatagramSocket | Raw sockets bypass the reviewed HTTP path | ours
+java/nio/channels/SocketChannel | Raw sockets bypass the reviewed HTTP path | ours
+java/nio/channels/ServerSocketChannel | Opening ports on the user's PC is never needed | ours
+okhttp3/OkHttpClient.<init> | Do not create fresh OkHttpClients; inject the client's | hub
+okhttp3/OkHttpClient$Builder.<init> | Do not create fresh OkHttpClients; inject the client's | hub
+com/google/gson/Gson.<init> | Do not create fresh Gson instances; inject the client's | hub
+com/google/gson/GsonBuilder.<init> | Do not create fresh Gson instances; inject the client's | hub
+
+# --- Desktop and input (the user's PC is not ours to control) ---
+java/awt/Robot | Robot generates input: automation | wiki
+java/awt/KeyboardFocusManager | KeyboardFocusManager is forbidden | wiki
+java/awt/Desktop | Desktop.open and Desktop.browse are forbidden; use LinkBrowser.browse | wiki
+net/runelite/client/util/LinkBrowser.open | LinkBrowser.open is forbidden; use LinkBrowser.browse | wiki
+java/awt/datatransfer/Clipboard.getContents | Reading the clipboard can expose passwords the user copied | ours
+
+# --- Client internals Plugin Hub blocks ---
+net/runelite/client/chat/ChatMessageManager.update | ChatMessageManager.update is a no-op | hub
+net/runelite/api/widgets/WidgetInfo | Use ComponentID or InterfaceID instead | hub
+net/runelite/api/widgets/WidgetID* | Use ComponentID or InterfaceID instead | hub
+net/runelite/client/game/ItemManager.getItemStats:(IZ)* | Use the getItemStats(int itemId) overload | hub
+net/runelite/client/account/* | Account and session internals are off limits | hub
+net/runelite/api/Client.getPassword | Reading the login password is never acceptable | ours
+
+# --- Other plugins (coexistence) ---
+net/runelite/client/plugins/PluginManager.setPluginEnabled | Turning other plugins on or off interferes with them | ours
+net/runelite/client/plugins/PluginManager.startPlugin | Starting other plugins interferes with them | ours
+net/runelite/client/plugins/PluginManager.stopPlugin | Stopping other plugins interferes with them | ours
+net/runelite/client/plugins/PluginManager.loadPlugins | Loading plugins is the client's job | ours
+net/runelite/client/externalplugins/* | Plugin Hub management is the client's job | ours

@@ -1,0 +1,3 @@
+# Requests the maintainers' review on every PR (docs/decisions/0005-two-person-review.md).
+# The contributor's GitHub username is added here when they join the silent-frame organization.
+* @shell-warden

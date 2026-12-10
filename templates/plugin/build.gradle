@@ -1,0 +1,4 @@
+// Used only inside this repo. Plugin Hub's standard build replaces this file (build=standard).
+plugins {
+	id 'silentframe.runelite-plugin'
+}

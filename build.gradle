@@ -1,0 +1,8 @@
+plugins {
+	id 'silentframe.repo-checks'
+}
+
+tasks.named('check') {
+	// Runs the tests of our own Gradle tasks too, so the safety checks are themselves checked.
+	dependsOn gradle.includedBuild('build-logic').task(':check')
+}
