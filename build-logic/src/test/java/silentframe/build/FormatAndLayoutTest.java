@@ -92,4 +92,23 @@ public class FormatAndLayoutTest
 		out.writeBytes(ByteBuffer.allocate(8).putInt(width).putInt(height).array());
 		return out.toByteArray();
 	}
+
+	@Test
+	public void gradlewIsExecutableInGit() throws IOException, InterruptedException
+	{
+		// Windows has no executable flag, so only git records it. Without it, CI on Linux can't run ./gradlew
+		// (exit code 126), and nothing on our Windows PCs would notice.
+		Process process = new ProcessBuilder("git", "-C", TestSupport.repoRoot().toString(), "ls-files", "-s",
+			"gradlew").redirectErrorStream(true).start();
+		String out;
+		try (InputStream in = process.getInputStream())
+		{
+			ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+			in.transferTo(buffer);
+			out = buffer.toString(StandardCharsets.UTF_8.name());
+		}
+		assertEquals(0, process.waitFor());
+		assertTrue("gradlew must be committed as executable (git update-index --chmod=+x gradlew), git shows: " + out,
+			out.startsWith("100755 "));
+	}
 }
