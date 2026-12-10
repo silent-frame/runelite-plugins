@@ -32,6 +32,12 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
      3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
      4. The template's remaining sections.
    - Leave out how the idea was arrived at: research steps, rejected candidates, the original request. The PR is about the plugin.
+   - **Check the layout** of the design doc and the PR description before publishing, and again after every edit:
+     - a blank line before and after every table (without it, the next paragraph renders as an extra table row)
+     - no tables or extra paragraphs nested inside list items; give them their own heading instead
+     - notes about a table go under it as their own paragraph or section, never inside it
+     - link text for long URLs in tables, so the columns stay readable
+     - one idea per paragraph; split walls of text
    - Don't merge it. The maintainer approves designs.
 
 ## Writing the pitch
@@ -49,6 +55,7 @@ The pitch sells the plugin to a player. It should be fun to read and impossible 
 - **Show, don't summarise.** Describe the moment the player sees, with a concrete example, instead of an adjective ("a 2 lb 3 oz trout", not "fun sizes"). Never restate the request back ("adds whimsy", "solves a common request").
 - **Vary the rhythm; never sound algorithmic.** Mix sentence lengths and shapes, and vary the tone between sections. Before publishing, reread for repeated patterns and break them up: the same opener ("Every…" three times), stacked question-then-answer beats ("That trout? A 2 lb…"), or matched pairs ("same fish, same XP"). Use any one device once.
 - **Let jokes land softly.** A gentle, believable aside beats a blunt punchline. "A rocking chair, and nobody left to listen to his stories" works; following it with "He hated every minute of it." jars.
+- **Every sentence should sound natural read aloud.** Reread line by line and fix any that sound written rather than said: mixed metaphors ("his sea legs have settled for"), a "this time" with no earlier time, a line that repeats the headline or another quote, two unrelated events joined by "and", a joke whose logic doesn't hold, or a grand phrase where a plain one would do.
 - **Say what it doesn't do** in plain words: no effect on the game, what data stays local.
 - **Borrow the tone, not the identity.** No Mod names, no Jagex team sign-off, nothing that reads as an official Jagex announcement.
 - **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore.
