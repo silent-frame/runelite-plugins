@@ -28,7 +28,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
    - Run the check command (`.\tools\Invoke-Gradle.ps1 check`): the leak check covers docs too.
    - Open a PR whose description follows `.github/pull_request_template.md`, with two additions, in this order:
      1. **The pitch**, a new first section (see "Writing the pitch" below).
-     2. The template's **In plain words**: what the PR adds and how the plugin would work, plainly.
+     2. The template's **In plain words**: what the PR adds, and every feature the pitch mentions, one plain line each, with no jokes. Define any term the pitch coins. Test: if the pitch were deleted, this section alone still describes the whole plugin.
      3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
      4. The template's remaining sections.
    - Leave out how the idea was arrived at: research steps, rejected candidates, the original request. The PR is about the plugin.
