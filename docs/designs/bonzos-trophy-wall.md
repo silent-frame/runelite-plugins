@@ -10,7 +10,7 @@ In the Fishing Contest quest, Bonzo judges the contest: he takes your entry fee 
 
 Most catches are ordinary. A rare few turn out to be Keepers or Specimens. The game's own big fish count as Genuine. Rarer and bigger still are the Monsters, Legends and Tall Tales, fish that outgrow even the game's "enormous" ones.
 
-A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see and the wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
+A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see and the trophy wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
 
 It's all just for fun. The sizes exist only in the plugin, and nothing about your catch or your XP changes.
 
@@ -18,7 +18,7 @@ It's all just for fun. The sizes exist only in the plugin, and nothing about you
 - **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list, and the exact message for each, are confirmed against the OSRS Wiki and the dev client during the build. Until then, this design assumes no particular wording.
 - **Sizes:** pure luck. Each catch gets one random roll. The roll decides the tier, and then the size within that tier's slice of the species' range, so a higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
 - **Records per species:** biggest and smallest, each with date, tier and place caught.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the trophy wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
 - **Units:** pounds and ounces, or kilograms (config).
 
 ### Tiers
@@ -41,12 +41,81 @@ The game already has real trophy fish. According to the OSRS Wiki ([Big bass](ht
 
 The plugin treats these as the real thing, never as one of its own rolls:
 - **Genuine is a tier of its own,** between Specimen and Monster. The game sets its rate, not the plugin: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size always falls above every Specimen and below every Monster, so the game's "enormous" fish beat every Keeper and Specimen, and only Monsters, Legends and Tall Tales outgrow them.
-- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
-- **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
+- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The trophy wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
+- **The trophy wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
 - **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It also gets the full record celebration, plus a notification if those are switched on.
 - **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
 - **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and a dry-streak meter is the opposite of a good fishing story.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
+
+### The trophy wall panel
+The trophy wall lives in RuneLite's side panel, opened from its own button in the sidebar. The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built only from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins.
+
+**The Trophy wall tab** (the default):
+
+```
++--------------------------------+
+| BONZO'S TROPHY WALL            |
+| "Every fish has a story. Most  |
+|  of them are short."           |
++----------------+---------------+
+| [Trophy wall]  | Mounted shelf |
++----------------+---------------+
+| Sort by: Fishing level     [v] |
+|                                |
+| [shark] Shark      1,302 caught|
+|   Biggest   412 lb 7 oz        |
+|             MONSTER  NEW!      |
+|             3 Apr, Catherby    |
+|   Smallest  61 lb 2 oz         |
+|   Keeper 2 . Specimen 1        |
+|   Genuine 2 . Monster 1        |
+|                                |
+| [lobs.] Lobster      844 caught|
+|   Biggest   6 lb 11 oz         |
+|             KEEPER             |
+|   ...                          |
+|                                |
+| [crab]  Dark crab              |
+|   Not yet caught               |
++--------------------------------+
+|        [ Reset trophy wall ]   |
++--------------------------------+
+```
+
+**The Mounted shelf tab:**
+
+```
++--------------------------------+
+| [Trophy wall]  [Mounted shelf] |
++--------------------------------+
+| [b.shark] Big shark            |
+|   Landed 2                     |
+|   First   9 Mar, Fishing Guild |
+|   Sharks since your last: 1,204|
+|                                |
+| [b.sword] Big swordfish        |
+|   Still out there...           |
+|                                |
+| [b.bass]  Big bass             |
+|   Landed 5                     |
+|   First   2 Feb, Catherby      |
+|   Bass since your last: 311    |
++--------------------------------+
+```
+
+How it behaves:
+- **Header:** the plugin's name and one of Bonzo's lines, a new one each time the panel opens.
+- **Species cards:** one per species, with its item icon, catches so far, biggest and smallest catch (weight, tier, date, fishing area) and how many of each tier. Tiers with no catches are left out, so a card only grows as you earn it.
+- **Tier labels** are coloured text, from plain white for Keeper up to a gold Tall Tale. The tier is always written out as a word, so the colour is never the only signal.
+- **NEW!** marks a record set since you last opened the panel, and clears once you've seen it.
+- **Species not yet caught** stay on the list, greyed out, so the trophy wall shows what's left to catch.
+- **Sort by:** Fishing level (the default), most recent record, or best tier.
+- **Mounted shelf:** one plaque per big fish, with the count, the first one's date and place, and the species' catches since your last one. Big fish you haven't caught show "Still out there...".
+- **Reset trophy wall:** clears this account's records after a confirmation prompt. It's the only button that changes anything.
+- **Empty panel** (nothing caught yet): Bonzo nudges you to go and catch something.
+
+The exact colours, sizes and wording are settled during the build, against the dev client.
 
 ### Planned for later (not in version 1)
 - **Bonzo's weekly contest:** a featured species and target weight each week, computed from the date alone, so every player sees the same contest with no server and no network.
@@ -62,7 +131,7 @@ Searched on 2026-12-10:
 
 | Existing plugin | Link to its source | What it does | Overlap with ours |
 |---|---|---|---|
-| Big Fish Probability | [sepcol/big-fish-probability](https://github.com/sepcol/big-fish-probability) | Tracks the odds of getting the real big bass, swordfish and shark | Both notice the big fish. It shows odds; we never do. We celebrate the catch and put it on the wall, and size every other catch |
+| Big Fish Probability | [sepcol/big-fish-probability](https://github.com/sepcol/big-fish-probability) | Tracks the odds of getting the real big bass, swordfish and shark | Both notice the big fish. It shows odds; we never do. We celebrate the catch and put it on the trophy wall, and size every other catch |
 | Fishing (built-in) | [runelite/runelite: plugins/fishing](https://github.com/runelite/runelite/tree/master/runelite-client/src/main/java/net/runelite/client/plugins/fishing) | Spot overlays and session catch rate | Both count catches; no sizes, tiers or records |
 | Fishing Counter Ultimate | [sleepywaffle96-maker/runelite-fishing-counter](https://github.com/sleepywaffle96-maker/runelite-fishing-counter) | Counts fish by type, with a "luck tracker" | Counting only; no sizes or records |
 | Codex Annals | [Nubles/OSRS-Codex-Annals](https://github.com/Nubles/OSRS-Codex-Annals) | A lifetime timeline of account milestones | Celebrates milestones, not fish |
