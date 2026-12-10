@@ -1,10 +1,10 @@
 # Bonzo's Trophy Wall (`bonzos-trophy-wall`)
 
-**Status:** Proposed
+**Status:** Approved
 **Date:** 2026-12-10
 
 ## The pitch
-The player-facing pitch approved with this design in #2, kept here word for word. It's the starting point for the plugin's README and Plugin Hub description. Where it and the sections below differ, the sections below are the design.
+The player-facing pitch approved with this design in [#2](https://github.com/silent-frame/runelite-plugins/pull/2), kept here word for word apart from two corrections: a Monster is "in the same league as" Heron rather than "about as rare", and Bonzo never tells you how "due" you are rather than "the odds", since the tier table lists them. It's the starting point for the plugin's README and Plugin Hub description. Its quotes and examples are illustrations: where it and the numbered sections differ, the numbered sections are the design, and the README takes its details from them.
 
 **Bonzo's back, and he's weighing every fish you catch.**
 
@@ -34,7 +34,7 @@ Once in a while, though, something special bites, and Bonzo will be right there 
 | Tall Tale | 1 in 20,000,000 | *"Nobody's going to believe you. I barely believe you."* |
 
 ### How rare is rare?
-A Monster is about as rare as Heron, Fishing's own pet. A Legend is rarer than Heron for almost every kind of fish. A Tall Tale is rarer still: even a player with 200m Fishing XP, roughly two million catches, has only about a 1 in 10 chance of ever landing one.
+A Monster is in the same league as Heron, Fishing's own pet. A Legend is rarer than Heron for almost every kind of fish. A Tall Tale is rarer still: even a player with 200m Fishing XP, roughly two million catches, has only about a 1 in 10 chance of ever landing one.
 
 ### The trophy wall
 Each species gets its own spot on your trophy wall: your biggest catch, its weight and tier, and exactly when and where you caught it. Proof, at last.
@@ -50,7 +50,7 @@ These real catches get their own tier, **Genuine**, and a place on the Mounted s
 
 Bigger still are the Monsters, Legends and Tall Tales, fish that usually exist only in stories. Here, they make it onto the trophy wall.
 
-Bonzo will never tell you the odds, or how "due" you are. A good fishing story needs a surprise.
+Bonzo will never tell you how "due" you are. A good fishing story needs a surprise.
 
 ### Just for fun
 Nothing here changes the game. You catch the same fish and earn the same XP, and the plugin sends nothing anywhere. The trophy wall is yours alone, and each of your accounts gets its own.
