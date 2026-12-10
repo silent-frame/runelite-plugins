@@ -19,7 +19,7 @@ It's all just for fun. The sizes exist only in the plugin, and nothing about you
 - **Sizes:** pure luck. Each catch gets one random roll. The roll decides the tier, and then the size within that tier's slice of the species' range, so a higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
 - **Records per species:** biggest and smallest, each with date, tier and place caught. Only a new biggest catch of Keeper tier or better is celebrated. A species' first catch and new smallest catches update the trophy wall quietly, because both come often early on: a new player's first catch of every species would otherwise set off a chat line.
 - **A big fish** counts as one catch of its species, at Genuine tier, so it adds to that species' catch total and can be its biggest record.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a celebrated record, his chat line for a Genuine big fish (a separate switch, on by default), the tier name in his lines and on the trophy wall, the panel highlight, and a RuneLite notification for every Genuine, Monster and rarer catch, whether or not it's a record.
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a celebrated record, his chat line for a Genuine big fish (a separate switch, on by default), the tier name at the end of his chat lines (the panel always shows tiers), the panel highlight, and a RuneLite notification for every Genuine, Monster and rarer catch, whether or not it's a record.
 - **Units:** pounds and ounces, or kilograms (config).
 
 ### Tiers
@@ -44,7 +44,7 @@ The plugin treats these as the real thing, never as one of its own rolls:
 - **Genuine is a tier of its own,** between Specimen and Monster. The game sets its rate, not the plugin: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size always falls above every Specimen and below every Monster, so the game's "enormous" fish beat every Keeper and Specimen, and only Monsters, Legends and Tall Tales outgrow them.
 - **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than a Keeper (1 in 1,024) and 2.5 times as common as a Specimen (1 in 2,500), though it always outweighs them. The trophy wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
 - **The trophy wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed and run only while it's switched on; it doesn't guess at catches it didn't see.
-- **Bonzo reacts in chat to every big fish,** even when it isn't a record: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" This line has its own switch, on by default, separate from the record chat line. A big fish that is also a record gets the rest of the record celebration too. Like every Genuine catch, it sends a notification if notifications are switched on.
+- **Bonzo reacts in chat to every big fish,** even when it isn't a record: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" This line has its own switch, on by default, separate from the record chat line. A big fish that is also a record still sends just this one chat line, decided by this switch alone, and gets the rest of the record celebration (the panel highlight and the "New record" badge). Like every Genuine catch, it sends a notification if notifications are switched on.
 - **Two at once** (Rada's blessing, spirit flakes): proposed as one entry per fish, but open question 2 confirms what message the extra fish produces and whether it can be a big fish.
 - **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are; that's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does. The Mounted shelf's count of catches since your last big fish is a plain tally of what already happened, with no odds or expected wait beside it.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
@@ -112,7 +112,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 - **How records are saved:** in batches, not on every catch: every few minutes, on logout, when the plugin is switched off, when the client closes, and before RuneLite switches to another account's profile (for example a hop to a Leagues world). Each pending batch belongs to the profile it was caught under, so it's never written into another. An AFK fisher catches a fish every few seconds, and each save could be uploaded. Only a client crash can lose counts: at most the last few minutes.
 - **How records are laid out:** one config key per species, named by a fixed identifier that never changes with the display name, plus a version number from the first release, so a later version can convert old records without wiping anyone's trophy wall. This format is hard to change once players have records, so an ADR is planned to fix it before the build.
 - **Game modes:** RuneLite already keeps a separate profile for Leagues, Deadman and beta worlds, so catches there don't mix with a main account's records.
-- Kept in memory only, never saved: Bonzo's line order, and the "New record" badges. A badge marks a record set during this client session that you haven't yet seen in the panel; records set before a restart show without one.
+- Kept in memory only, never saved: Bonzo's line order, and the "New record" badges. A badge marks a celebrated record set during this client session that you haven't yet seen in the panel; records set before a restart show without one.
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
@@ -134,7 +134,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 This section adds the look of the panel and Bonzo's lines to the design approved above. The behaviour in section 1 still applies; this section only adds detail.
 
 ### The panel
-The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins. The sketches below aren't to scale.
+The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins. The sketches below aren't to scale, and their numbers are only examples: version 1 covers about 20 species.
 
 **The Trophy wall tab** (the default):
 
@@ -202,9 +202,9 @@ How it behaves:
 - **Species cards:** one per species, with its item icon, catches so far, and a **New record** badge when it has one. Below that, each value sits on a line with its label:
   - **Biggest:** the date and fishing area, then the weight in large type, with its tier beside it.
   - **Smallest:** the weight.
-  - **The tier ladder:** how many of each tier you've caught, with every tier always in the same place, so cards are easy to compare. Tiers you haven't caught yet stay dimmed. Species with no real big fish leave Genuine out.
+  - **The tier ladder:** how many of each tier you've caught, with every tier always in the same place, so cards are easy to compare. Tiers you haven't caught yet stay dimmed. Species with no real big fish keep an empty, dimmed Genuine slot, so every tier sits in the same place on every card. Ordinary isn't on the ladder: it's every catch that isn't a higher tier.
 - **Tier colours** run from plain white for Keeper up to a gold Tall Tale. The tier is always written out as a word, so the colour is never the only signal. The frame around a species' icon takes the colour of its best tier.
-- **New record** marks a record set during this client session that you haven't yet seen in the panel (section 6).
+- **New record** marks a celebrated record (a new biggest catch of Keeper tier or better) set during this client session that you haven't yet seen in the panel (section 6). It's the panel highlight from section 1, so it follows that switch. A species' first catch and new smallest catches never get one.
 - **Species not yet caught** show as a greyed-out outline with the Fishing level they need.
 - **Sort by:** Fishing level (the default), most recent record, or best tier, within each section.
 - **Mounted shelf:** one wooden plaque per big fish: the fish on an oval mount, a brass nameplate, the count and the date of the first one, with your catches of that species since your last one underneath. Big fish you haven't caught show as a dark outline with "Still out there...".
@@ -231,14 +231,14 @@ One reaction per celebrated tier, and one for a Genuine big fish:
 |---|---|
 | Keeper | That's a keeper, that is. |
 | Specimen | Now THAT'S a Specimen! |
-| Genuine big fish | A real whopper! Get it to the taxidermist in Canifis before it shrinks! |
+| Genuine big fish, record or not | A real whopper! Get it to the taxidermist in Canifis before it shrinks! |
 | Monster | Somebody fetch a bigger net. And a witness. |
 | Legend | Saw one like that off Karamja once. Nobody believed me either. |
 | Tall Tale | Nobody's going to believe you. I barely believe you. |
 
-Switching off the tier name (section 1) drops the tier from the end of the line; his reaction stays as written.
+Switching off the tier name (section 1) drops the tier from the end of the line and nothing else: his reaction stays as written, and the panel always shows tiers.
 
-**In the panel header,** a new line each time the panel opens. Switching tabs, sorting or folding a section keeps the same one. The lines are drawn in a shuffled order, and none repeats until every line has been used. The order lives in memory only: after the client restarts, a new shuffle starts. The pool mixes three kinds of line.
+**In the panel header,** a new line each time the panel opens. Switching tabs, sorting or folding a section keeps the same one. The lines are drawn in a shuffled order, and none repeats until every line has been used. The order lives in memory only: after the client restarts, a new shuffle starts. A line's condition is checked when it's drawn, so a line that no longer fits is skipped, and a line that starts to fit joins the shuffle at a random place among the lines not yet shown. The pool mixes two kinds of line; a third set stands in for the whole pool while the trophy wall is empty, and the normal shuffle starts with the first catch.
 
 General lines fit any player:
 
@@ -251,7 +251,7 @@ General lines fit any player:
 7. The Karamja gale took my boots, my hat and my best harpoon. Never did find the boots.
 8. Wet boots, full net. That's a good day.
 9. I don't round up. The fish do that on their own, given time.
-10. The Catherby gulls know my name. They don't say it kindly.
+10. The Port Sarim gulls know my name. They don't say it kindly.
 11. Ever seen a shark smile? I have. Didn't care for it.
 12. Patience is just waiting with a rod in your hand.
 13. The scales don't lie. I might. The scales don't.
@@ -281,18 +281,18 @@ General lines fit any player:
 37. Fish don't care how many you've caught. Neither do I. Show me the big one.
 38. Some anglers fish for supper. Some fish for glory. You look like a supper sort. For now.
 39. There's a fish out there with your name on it. Fins crossed it's a big one.
-40. I could tell you the secret to a Legend. But then you'd tell everyone, and where's the fun in that?
+40. I could tell you how to catch a Legend. Trouble is, nobody knows. Not even me.
 
-Lines built from your records keep the pool fresh even after every general line has been seen, because they change as the trophy wall grows. Each one joins the pool only when it fits. The words in angle brackets come from your records:
+Lines built from your records keep the pool fresh even after every general line has been seen, because they change as the trophy wall grows. Each one joins the pool only when it fits. The words in angle brackets come from your records. The species table holds a singular and a plural name for each species ("shark" and "sharks", "bass" and "bass"), and each line uses whichever its count needs:
 
 | Line | Joins the pool when |
 |---|---|
-| \<count\> \<species\> and counting. The sea's starting to notice you. | always, for your most-caught species |
+| \<count\> \<species, plural\> and counting. The sea's starting to notice you. | always, for your most-caught species, once it passes 1 |
 | That \<weight\> \<species\>? I've told that one twice already. It's grown a pound each time. | your best record is Specimen or higher |
 | A \<tier\> \<species\>! I've seen bigger. Once. I think. | you have a "New record" badge you haven't seen yet |
 | No \<big fish\> yet? They're shy. Or clever. Probably clever. | a big fish is still missing from the Mounted shelf |
-| \<count\> \<species\> since your last big one. Patience. Or a bigger hook. | you've landed at least one big fish |
-| \<species\> still missing from the trophy wall. They've heard about you. | a species in the plugin is still uncaught |
+| \<count\> \<species, plural\> landed since your last big one. That's a lot of suppers. | you've landed at least one big fish |
+| No \<species, plural\> on the trophy wall yet. They've heard about you. | a species in the plugin is still uncaught |
 
 Lines for an empty trophy wall replace the pool until the first catch:
 
