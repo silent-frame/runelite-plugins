@@ -26,13 +26,14 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
 6. **Write and open it.**
    - Write `docs/designs/<plugin-name>.md` with Status "Proposed", on a branch `docs/design-<plugin-name>`.
    - Run the check command (`.\tools\Invoke-Gradle.ps1 check`): the leak check covers docs too.
-   - Open a PR whose description follows `.github/pull_request_template.md`, with two additions, in this order:
+   - Open a PR whose description uses `.github/pull_request_template.md` plus two extra sections, in this order:
      1. **The pitch**, a new first section (see "Writing the pitch" below).
      2. The template's **In plain words**: what the PR adds, and every feature the pitch mentions, one plain line each, with no jokes. Define any term the pitch coins. Test: if the pitch were deleted, this section alone still describes the whole plugin.
      3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
      4. The template's remaining sections.
-   - Leave out how the idea was arrived at: research steps, rejected candidates, the original request. The PR is about the plugin.
-   - Keep our own working rules out of both the pitch and In plain words: no "never as fact", "our own writing, not a quote", "because the design gate comes first", or compliance lists of what the plugin doesn't touch. Describe the plugin as a player would meet it. Those constraints belong in the design doc and in Prior art and rules, where the reviewer checks them.
+   - Keep the pitch and In plain words about the plugin, as a player would meet it. Leave out:
+     - how the idea was arrived at: research steps, rejected candidates, the original request
+     - our own working rules: "never as fact", "our own writing, not a quote", "because the design gate comes first", or compliance lists of what the plugin doesn't touch. These belong in the design doc and in Prior art and rules, where the reviewer checks them.
    - **Check the layout** of the design doc and the PR description before publishing, and again after every edit:
      - a blank line before and after every table (without it, the next paragraph renders as an extra table row)
      - no tables or extra paragraphs nested inside list items; give them their own heading instead
@@ -54,12 +55,12 @@ The pitch sells the plugin to a player. It should be fun to read and impossible 
   - exact figures ("1 in 5,000")
   - future work as "on our radar", never promised
 - **Show, don't summarise.** Describe the moment the player sees, with a concrete example, instead of an adjective ("a 2 lb 3 oz trout", not "fun sizes"). Never restate the request back ("adds whimsy", "solves a common request").
-- **Vary the rhythm; never sound algorithmic.** Mix sentence lengths and shapes, and vary the tone between sections. Before publishing, reread for repeated patterns and break them up: the same opener ("Every…" three times), stacked question-then-answer beats ("That trout? A 2 lb…"), or matched pairs ("same fish, same XP"). Use any one device once.
+- **Vary the rhythm; never sound algorithmic.** Mix sentence lengths and shapes, and vary the tone between sections. Before publishing, reread for repeated patterns and break them up: the same opener ("Every…" three times), stacked question-then-answer beats ("That trout? A 2 lb…"), or matched pairs ("same fish, same XP"). Use each device at most once.
 - **Let jokes land softly.** A gentle, believable aside beats a blunt punchline. "A rocking chair, and nobody left to listen to his stories" works; following it with "He hated every minute of it." jars.
 - **Every sentence should sound natural read aloud,** in the pitch and in "In plain words" alike. Reread line by line and fix any that sound written rather than said: a "this time" with no earlier time, a line that repeats the headline or another quote, two unrelated events joined by "and", a joke whose logic doesn't hold, or a grand phrase where a plain one would do. A playful mixed metaphor is fine, even welcome ("his sea legs have settled for the Fishing Guild"): it sounds like a person talking.
-- **Say what it doesn't do** in plain words: no effect on the game, what data stays local.
+- **Say plainly that it's just for fun,** in a line or two: what changes in the game (ideally nothing) and whether anything leaves the player's PC. A short reassurance, not a checklist.
 - **Borrow the tone, not the identity.** No Mod names, no Jagex team sign-off, nothing that reads as an official Jagex announcement.
-- **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore.
+- **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore. When giving a real NPC a backstory the game doesn't have, tell it as the character's own claims ("or so he tells anyone within earshot").
 
 ## Never
 - Write plugin code, or run `newPlugin`, before the design PR is merged.
