@@ -30,7 +30,7 @@ The sizes are flavour. They don't exist in the game, change nothing about the ca
 The game already has real trophy fish. Per the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)): a big bass, big swordfish or big shark comes from about 1 in 1,000, 1 in 2,500 and 1 in 5,000 of that species' catches. The game says "You catch an enormous shark!", the big fish replaces the normal one, and it can be stuffed by the taxidermist in Canifis and mounted in a player-owned house's Skill Hall.
 
 The plugin treats these as the real thing, never as one of its own rolls:
-- **They outrank every rolled fish.** A big fish gets a size from its own band, above the top of its species' normal range. Once you land one it's your biggest of that species, and no rolled Mythic can ever beat it. It's marked **Genuine** instead of getting a tier, so the tier ladder stays for ordinary catches.
+- **They're marked Genuine.** How a big fish is sized and tiered against rolled catches is still being decided (open question 7). A big shark comes from about 1 in 5,000 shark catches, rarer than Specimen but far more common than Legendary or Mythic, so neither "bigger than any roll" nor "off the scale" fits as-is.
 - **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
 - **Bonzo always reacts,** whatever the record settings: "Now THAT'S going on the wall! Get it to the taxidermist in Canifis." It plays the record celebration and, if notifications are on, a notification.
 - **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
@@ -100,3 +100,4 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 4. **Fishing area names.** A small bundled table of fishing spots by map region, with "Unknown waters" for the rest. Is that enough, or should version 1 skip the place altogether?
 5. **"Simulating content."** Does the maintainer agree with the reading in section 4?
 6. **Bonzo's voice.** Lines in his voice ("Now THAT'S a fish!") are original writing, not quotes from the game. Keep them short and few, so they don't become chat spam for players catching hundreds of fish an hour.
+7. **Scoring the game's big fish.** Real big fish (about 1 in 1,000 to 1 in 5,000) are far more common than Legendary (1 in 250,000) and Mythic (1 in 5,000,000). How they fit the size scale and tiers without cheapening either is being worked out before approval.
