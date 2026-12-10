@@ -41,6 +41,7 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
      - notes about a table go under it as their own paragraph or section, never inside it
      - link text for long URLs in tables, so the columns stay readable
      - one idea per paragraph; split walls of text
+   - **Save the pitch in the design doc before the PR merges.** Once the pitch is final, copy it word for word from the PR description into the doc as a "The pitch" section, just before section 1, and push that to the PR. A PR description isn't part of the repo, so without this the approved text lives only on the PR page. Its quoted lines are examples: the step 6 rule against a character's exact lines in the idea PR still holds, and step 7 settles the real ones in section 9.
    - Don't merge it. The maintainer approves designs.
 
 7. **UI design, in a follow-up PR.** Only after the idea PR merges, and only if the plugin has a UI (a panel, an overlay, or lines a character speaks):

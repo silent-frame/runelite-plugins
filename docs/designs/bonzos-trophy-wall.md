@@ -1,7 +1,62 @@
 # Bonzo's Trophy Wall (`bonzos-trophy-wall`)
 
-**Status:** Proposed
+**Status:** Approved
 **Date:** 2026-12-10
+
+## The pitch
+The player-facing pitch approved with this design in [#2](https://github.com/silent-frame/runelite-plugins/pull/2), kept here word for word apart from two corrections: a Monster is "in the same league as" Heron rather than "about as rare", and Bonzo never tells you how "due" you are rather than "the odds", since the tier table lists them. It's the starting point for the plugin's README and Plugin Hub description. Its quotes and examples are illustrations: where it and the numbered sections differ, the numbered sections are the design, and the README takes its details from them.
+
+**Bonzo's back, and he's weighing every fish you catch.**
+
+*Every angler has a tale about the one that got away. Bonzo has hundreds, and the fish grow a little with every telling.*
+
+Remember Bonzo from the Fishing Contest? He took your 5 coins, watched you haul in a giant carp, and handed you the Fishing trophy.
+
+Before he judged contests, Bonzo spent forty years at sea, or so he tells anyone within earshot. He's hauled nets off Karamja in a gale and wrestled a shark twice the length of his boat. He'll also tell you he lost two fingers to a lobster he still calls "the Duke", though if you ask to see the hand, he changes the subject.
+
+These days his sea legs have settled for the Fishing Guild, a rocking chair, and nobody left to listen to his stories.
+
+That's about to change. He's dusted off his old scales, and nothing you catch escapes them. Your first trout might be a respectable 2 lb 3 oz. The next could barely tip the scales. Most catches are perfectly ordinary, the way fish tend to be.
+
+Once in a while, though, something special bites, and Bonzo will be right there to see it.
+
+> *"Wait till they hear about this one down the pub!"*
+
+### From keeper to tall tale
+
+| Tier | Chance per catch | Bonzo says… |
+|---|---|---|
+| Keeper | 1 in 1,024 | *"That's a keeper, that is."* |
+| Specimen | 1 in 2,500 | *"Now THAT'S a Specimen!"* |
+| Genuine | the game's own odds | *"A real whopper! Get it stuffed before it shrinks!"* |
+| Monster | 1 in 50,000 | *"Somebody fetch a bigger net. And a witness."* |
+| Legend | 1 in 1,000,000 | *"Saw one like that off Karamja once. Nobody believed me either."* |
+| Tall Tale | 1 in 20,000,000 | *"Nobody's going to believe you. I barely believe you."* |
+
+### How rare is rare?
+A Monster is in the same league as Heron, Fishing's own pet. A Legend is rarer than Heron for almost every kind of fish. A Tall Tale is rarer still: even a player with 200m Fishing XP, roughly two million catches, has only about a 1 in 10 chance of ever landing one.
+
+### The trophy wall
+Each species gets its own spot on your trophy wall: your biggest catch, its weight and tier, and exactly when and where you caught it. Proof, at last.
+
+Your smallest catch goes up too. A 1 oz shrimp makes a fine cautionary tale.
+
+Beat your biggest catch and Bonzo will tell you all about it, at length. He knows your type.. eyes half shut, line in the water. If a Monster bites while you're not looking, RuneLite will give you a nudge, so it doesn't slip into the bank with the rest of your catch unnoticed.
+
+### The genuine article
+The game has a few whoppers of its own: the big bass, the big swordfish and the big shark. Examine a big bass and you'll read *"Whopper! I should get this stuffed!"* The big shark's verdict is blunter: *"It's a monster!"*
+
+These real catches get their own tier, **Genuine**, and a place on the Mounted shelf. A Genuine fish always outweighs a Specimen. The shelf also remembers when you landed your first, and how many catches it's been since your last.
+
+Bigger still are the Monsters, Legends and Tall Tales, fish that usually exist only in stories. Here, they make it onto the trophy wall.
+
+Bonzo will never tell you how "due" you are. A good fishing story needs a surprise.
+
+### Just for fun
+Nothing here changes the game. You catch the same fish and earn the same XP, and the plugin sends nothing anywhere. The trophy wall is yours alone, and each of your accounts gets its own.
+
+### On our radar
+Bonzo has plenty more tales up his sleeve. A weekly contest, rare albino and golden catches, and a named legend for every species are all on our radar for later, though none of them are in the first version.
 
 ## 1. What it does, for players
 Every angler has a tale about the one that got away, and the fish gets bigger every time it's told. Bonzo's Trophy Wall gives those tales a witness.
