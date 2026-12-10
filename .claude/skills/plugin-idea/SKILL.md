@@ -8,7 +8,7 @@ description: Turn a RuneLite plugin idea into a design doc in docs/designs/, che
 You're running the design gate for a plugin idea. The goal is a design doc in `docs/designs/<plugin-name>.md`, made from `docs/plugin-design-template.md`, and opened as a PR **with no plugin code**. Explain each step in plain words as you go: the person may be new to development.
 
 ## Steps
-1. **Understand the idea.** Ask what the player would see and when it helps, until you can write section 1 of the template in a few sentences. Agree on a lowercase-kebab-case name.
+1. **Understand the idea.** Ask what the player would see and when it helps, until you can write section 1 of the template in a few sentences. Agree on a lowercase-kebab-case name. Section 1 opens with the player's hook (what they'll experience and why they'd want it), not a restatement of the request.
 
 2. **Search for prior art before anything else.** Search all three sources and record the exact URLs:
    - https://runelite.net/plugin-hub: search the idea's key words and likely tags.
@@ -26,10 +26,33 @@ You're running the design gate for a plugin idea. The goal is a design doc in `d
 6. **Write and open it.**
    - Write `docs/designs/<plugin-name>.md` with Status "Proposed", on a branch `docs/design-<plugin-name>`.
    - Run the check command (`.\tools\Invoke-Gradle.ps1 check`): the leak check covers docs too.
-   - Open a PR whose description summarizes the prior-art result and the rules check.
+   - Open a PR whose description follows `.github/pull_request_template.md`, with two additions, in this order:
+     1. **The pitch**, a new first section (see "Writing the pitch" below).
+     2. The template's **In plain words**: what the PR adds and how the plugin would work, plainly.
+     3. **Prior art and rules**, a new section: the prior-art result and the rules check, briefly, for the reviewer.
+     4. The template's remaining sections.
+   - Leave out how the idea was arrived at: research steps, rejected candidates, the original request. The PR is about the plugin.
    - Don't merge it. The maintainer approves designs.
+
+## Writing the pitch
+The pitch sells the plugin to a player. It should be fun to read and impossible to misunderstand. **Clarity wins** whenever it conflicts with flavour.
+
+- **Take the tone from official Old School RuneScape news posts** (https://secure.runescape.com/m=news/archive?oldschool=1):
+  - a bold one-line summary, then an italic teaser line
+  - plain feature headings
+  - the player's problem or wish first, then what changes
+  - "you" for the player, contractions, British spelling
+  - short punchy lines mixed with longer ones
+  - lore and in-world flavour, such as an NPC's voice where the plugin has one
+  - exact figures ("1 in 5,000")
+  - future work as "on our radar", never promised
+- **Show, don't summarise.** Describe the moment the player sees, with a concrete example, instead of an adjective ("a 2 lb 3 oz trout", not "fun sizes"). Never restate the request back ("adds whimsy", "solves a common request").
+- **Say what it doesn't do** in plain words: no effect on the game, what data stays local.
+- **Borrow the tone, not the identity.** No Mod names, no Jagex team sign-off, nothing that reads as an official Jagex announcement.
+- **Check every game fact** (names, places, drop rates, quest details) against the OSRS Wiki before using it. Invented flavour must read as playful, never as lore.
 
 ## Never
 - Write plugin code, or run `newPlugin`, before the design PR is merged.
 - Soften a rules finding to let the idea through.
 - Put personal details, paths or emails in the design doc.
+- Write a pitch that could be mistaken for an announcement from Jagex or RuneLite.
