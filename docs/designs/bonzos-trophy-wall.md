@@ -4,37 +4,41 @@
 **Date:** 2026-12-10
 
 ## 1. What it does, for players
-Every shark you've ever caught was the same shark. Bonzo's Trophy Wall changes that. In the Fishing Contest quest, Bonzo runs the contest at Hemenster and awards the Fishing trophy. In this plugin he never stopped judging: every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary; a few are Fine, Specimen, Monster or Legendary, and once in millions of catches comes a Mythic. A side panel is your trophy wall: your biggest (and smallest) catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see, the wall highlights the new trophy, and Legendary or better catches can trigger RuneLite's notification so AFK fishers don't miss them.
+Every angler has a tale about the one that got away, and the fish gets bigger every time it's told. Bonzo's Trophy Wall gives those tales a witness. In the Fishing Contest quest, Bonzo runs the contest at Hemenster and awards the Fishing trophy. In this plugin he never stopped judging: every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary. A rare few are Fine or Specimen, the game's own big fish count as Genuine, and beyond those are the Monsters, Legends and Mythics: the fish that outgrow even the game's "enormous" ones, the stuff of tall tales. A side panel is your trophy wall: your biggest (and smallest) catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see, the wall highlights the new trophy, and Genuine, Monster or rarer catches can trigger RuneLite's notification so AFK fishers don't miss them.
 
 The sizes are flavour. They don't exist in the game, change nothing about the catch, and give no in-game reward.
 
 ### Version 1 scope
 - **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list and the exact message for each is confirmed against the OSRS Wiki and the dev client during the build; nothing here assumes a message format.
-- **Sizes:** pure luck. Each catch rolls a percentile; the percentile picks the tier and, within the species' range, the size. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
-- **Tiers,** tuned so that someone who fishes for years (200m Fishing XP is roughly two million catches) still finds something new:
+- **Sizes:** pure luck. Each catch rolls a percentile; the percentile picks the tier and, within that tier's band of the species' range, the size. A higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
+- **Tiers,** anchored to the game's own landmarks for rarity (the real big fish, and Heron, the Fishing pet), so that each named tier feels special in RuneScape terms and someone who fishes for years still finds something new:
 
-  | Tier | About 1 in |
-  |---|---|
-  | Ordinary | (most catches) |
-  | Fine | 20 |
-  | Specimen | 500 |
-  | Monster | 10,000 |
-  | Legendary | 250,000 |
-  | Mythic | 5,000,000 |
+  | Tier | Chance per catch | Next to this game landmark |
+  |---|---|---|
+  | Ordinary | most catches | |
+  | Fine | 1 in 1,024 | about as rare as a big bass |
+  | Specimen | 1 in 2,500 | as rare as a big swordfish |
+  | Genuine | the game's own rate | only the game's real big fish (see below) |
+  | Monster | 1 in 50,000 | the same league as the Heron pet ([about 1 in 80,000 at sharks](https://oldschool.runescape.wiki/w/Heron)) |
+  | Legendary | 1 in 1,000,000 | rarer than the Heron at almost every fish |
+  | Mythic | 1 in 20,000,000 | 200m Fishing XP is roughly two million catches: about a 1 in 10 lifetime chance |
+
+  Species with no real big fish skip the Genuine tier.
 
 - **Records per species:** biggest and smallest, each with date, tier and place caught.
-- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Legendary and Mythic catches.
+- **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Monster and rarer catches (Genuine big fish notify too, below).
 - **Units:** pounds and ounces, or kilograms (config).
 
 ### The game's own big fish
 The game already has real trophy fish. Per the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)): a big bass, big swordfish or big shark comes from about 1 in 1,000, 1 in 2,500 and 1 in 5,000 of that species' catches. The game says "You catch an enormous shark!", the big fish replaces the normal one, and it can be stuffed by the taxidermist in Canifis and mounted in a player-owned house's Skill Hall.
 
 The plugin treats these as the real thing, never as one of its own rolls:
-- **They're marked Genuine.** How a big fish is sized and tiered against rolled catches is still being decided (open question 7). A big shark comes from about 1 in 5,000 shark catches, rarer than Specimen but far more common than Legendary or Mythic, so neither "bigger than any roll" nor "off the scale" fits as-is.
+- **They're their own tier: Genuine.** It sits between Specimen and Monster. Its rate is the game's, not ours: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size comes from a band above every Specimen and below every Monster. So the game's "enormous" fish always beat the plugin's Fine and Specimen catches, and the Monsters, Legends and Mythics are the fish that outgrow even those: the tall tales.
+- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Fine and Specimen catches, though it always outweighs them. The size order is what the wall ranks by, and the game sets that rate, so we keep it.
 - **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
-- **Bonzo always reacts,** whatever the record settings: "Now THAT'S going on the wall! Get it to the taxidermist in Canifis." It plays the record celebration and, if notifications are on, a notification.
+- **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It plays the record celebration and, if notifications are on, a notification.
 - **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
-- **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and it would turn whimsy into a dry-streak meter.
+- **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and a dry-streak meter is the opposite of a good fishing story.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
 
 ### Planned for later (not in version 1)
@@ -99,5 +103,4 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 3. **Size ranges.** Real-world ranges suit real species; fantasy fish (lava eel, anglerfish, dark crab, sacred eel) need invented ones. Who signs off on the table: is a plausible range enough?
 4. **Fishing area names.** A small bundled table of fishing spots by map region, with "Unknown waters" for the rest. Is that enough, or should version 1 skip the place altogether?
 5. **"Simulating content."** Does the maintainer agree with the reading in section 4?
-6. **Bonzo's voice.** Lines in his voice ("Now THAT'S a fish!") are original writing, not quotes from the game. Keep them short and few, so they don't become chat spam for players catching hundreds of fish an hour.
-7. **Scoring the game's big fish.** Real big fish (about 1 in 1,000 to 1 in 5,000) are far more common than Legendary (1 in 250,000) and Mythic (1 in 5,000,000). How they fit the size scale and tiers without cheapening either is being worked out before approval.
+6. **Bonzo's voice.** Lines in his voice are an old fisherman's tall tales ("Nobody's going to believe you. I barely believe you."): original writing, not quotes from the game. Keep them short and few, so they don't become chat spam for players catching hundreds of fish an hour.
