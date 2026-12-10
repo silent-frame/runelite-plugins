@@ -18,8 +18,10 @@ tasks.named('test') {
 	// Tests read the real rule files in ../config, so they test what the build enforces.
 	systemProperty 'repoRoot', rootDir.parentFile.absolutePath
 	// Tests also read repo state Gradle can't see as inputs, such as gradlew's mode in git, so a skipped
-	// "up-to-date" run could pass over a real failure. They take seconds, so always run them.
+	// "up-to-date" run, or a result reused from the build cache, could pass over a real failure. They take
+	// seconds, so always run them.
 	outputs.upToDateWhen { false }
+	outputs.cacheIf { false }
 }
 
 gradlePlugin {
