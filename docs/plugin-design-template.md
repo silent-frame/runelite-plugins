@@ -1,6 +1,6 @@
 # Plugin design template
 
-Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any plugin code**. The `/plugin-idea` Claude Code skill walks through it. A design is approved when the maintainer approves the PR that adds it. Only then does `newPlugin` run.
+Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any plugin code**. The `/plugin-idea` Claude Code skill walks through it. A design is approved when the maintainer approves the PR that adds it. A plugin with a UI then gets a second PR that fills in section 9. Only when both have merged does `newPlugin` run.
 
 ---
 
@@ -12,7 +12,7 @@ Copy this to `docs/designs/<plugin-name>.md` and fill it in **before writing any
 ## 1. What it does, for players
 One paragraph: the problem it solves and what the player sees.
 
-## 2. Prior art: does this already exist?
+## 2. Existing plugins: does this already exist?
 Search all three, and record what you searched for and the exact links you found:
 - [ ] Plugin Hub listing: https://runelite.net/plugin-hub (search by name and by tags)
 - [ ] Plugin Hub descriptor files: https://github.com/runelite/plugin-hub/tree/master/plugins
@@ -52,3 +52,6 @@ List each entry it will add to `sensitive-apis.txt`, with the reason. "None" is 
 - What happens when it's turned off mid-game: everything removed by `PluginLifecycle`
 
 ## 8. Open questions
+
+## 9. UI design
+Leave this out of the first PR. If the plugin has a UI (a panel, an overlay, or lines a character speaks), a follow-up PR fills it in once the idea is approved: sketches of each view, how it behaves, the look, the icon, and any character's lines in full.
