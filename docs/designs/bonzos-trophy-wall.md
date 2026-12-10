@@ -6,15 +6,17 @@
 ## 1. What it does, for players
 Every angler has a tale about the one that got away, and the fish gets bigger every time it's told. Bonzo's Trophy Wall gives those tales a witness.
 
-Bonzo judges the Fishing Contest quest: he takes your entry fee and awards the Fishing trophy for the giant carp. In this plugin he never stopped judging. Every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species. Most catches are ordinary. A rare few are Keepers or Specimens, the game's own big fish count as Genuine, and beyond those are the Monsters, Legends and Tall Tales: fish that outgrow even the game's "enormous" ones.
+In the Fishing Contest quest, Bonzo judges the contest: he takes your entry fee and hands over the Fishing trophy for a giant carp. In this plugin, the grizzled old sea dog never stopped judging. Every fish you catch comes off the hook with its own size and weight, drawn by luck from a realistic range for its species.
+
+Most catches are ordinary. A rare few turn out to be Keepers or Specimens. The game's own big fish count as Genuine. Rarer and bigger still are the Monsters, Legends and Tall Tales, fish that outgrow even the game's "enormous" ones.
 
 A side panel is your trophy wall: your biggest and smallest catch of each species, with the date and the place you caught it, and how many of each tier you've landed. When you beat a record, Bonzo announces it in a chat line only you can see and the wall highlights the new trophy. Genuine, Monster and rarer catches can also trigger a RuneLite notification, so AFK fishers don't miss them.
 
-The sizes are flavour. They don't exist in the game, change nothing about the catch, and give no in-game reward.
+It's all just for fun. The sizes exist only in the plugin, and nothing about your catch or your XP changes.
 
 ### Version 1 scope
-- **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list and the exact message for each is confirmed against the OSRS Wiki and the dev client during the build; nothing here assumes a message format.
-- **Sizes:** pure luck. Each catch rolls a percentile; the percentile picks the tier and, within that tier's band of the species' range, the size. A higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
+- **Fish covered:** the standard catches that the game announces with a "You catch…" chat message, from shrimps to sharks, anglerfish and dark crabs (about 20 species). The exact list, and the exact message for each, are confirmed against the OSRS Wiki and the dev client during the build. Until then, this design assumes no particular wording.
+- **Sizes:** pure luck. Each catch gets one random roll. The roll decides the tier, and then the size within that tier's slice of the species' range, so a higher tier is always a bigger fish. Fishing level, tools and location have no effect, so the plugin can't be mistaken for a real game mechanic.
 - **Records per species:** biggest and smallest, each with date, tier and place caught.
 - **Celebrations,** each one on/off in config: Bonzo's chat line on a new record, the tier name in that line and on the wall, the panel highlight, and a RuneLite notification for Genuine, Monster and rarer catches.
 - **Units:** pounds and ounces, or kilograms (config).
@@ -29,19 +31,19 @@ The odds are anchored to the game's own landmarks for rarity (the real big fish,
 | Specimen | 1 in 2,500 | as rare as a big swordfish |
 | Genuine | the game's own rate | only the game's real big fish (see below) |
 | Monster | 1 in 50,000 | the same league as Heron ([about 1 in 80,000 at sharks](https://oldschool.runescape.wiki/w/Heron)) |
-| Legend | 1 in 1,000,000 | rarer than Heron at almost every fish |
+| Legend | 1 in 1,000,000 | rarer than Heron for almost every kind of fish |
 | Tall Tale | 1 in 20,000,000 | 200m Fishing XP is roughly two million catches: about a 1 in 10 lifetime chance |
 
 Species with no real big fish skip the Genuine tier.
 
 ### The game's own big fish
-The game already has real trophy fish. Per the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)): a big bass, big swordfish or big shark comes from about 1 in 1,000, 1 in 2,500 and 1 in 5,000 of that species' catches. The game says "You catch an enormous shark!", the big fish replaces the normal one, and it can be stuffed by the taxidermist in Canifis and mounted in a player-owned house's Skill Hall.
+The game already has real trophy fish. According to the OSRS Wiki ([Big bass](https://oldschool.runescape.wiki/w/Big_bass), [Big swordfish](https://oldschool.runescape.wiki/w/Big_swordfish), [Big shark](https://oldschool.runescape.wiki/w/Big_shark)), it gives a big bass for about every 1,000 bass caught, a big swordfish for every 2,500 swordfish, and a big shark for every 5,000 sharks. The big fish replaces the normal one, and the game announces it: "You catch an enormous shark!" The taxidermist in Canifis can stuff it for mounting in a player-owned house's Skill Hall.
 
 The plugin treats these as the real thing, never as one of its own rolls:
-- **They're their own tier: Genuine.** It sits between Specimen and Monster. Its rate is the game's, not ours: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size comes from a band above every Specimen and below every Monster. So the game's "enormous" fish always beat the plugin's Keeper and Specimen catches, and Monsters, Legends and Tall Tales are the fish that outgrow even those.
-- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The size order is what the wall ranks by, and the game sets that rate, so we keep it.
+- **Genuine is a tier of its own,** between Specimen and Monster. The game sets its rate, not the plugin: a big fish is never rolled, only recognised from the game's "You catch an enormous…" message. Its size always falls above every Specimen and below every Monster, so the game's "enormous" fish beat every Keeper and Specimen, and only Monsters, Legends and Tall Tales outgrow them.
+- **Rarity order for bass.** A big bass (1 in 1,000) is slightly more common than Keeper and Specimen catches, though it always outweighs them. The wall ranks by size, not rarity, and the game sets that rate, so we leave it as it is.
 - **The wall has a "Mounted" shelf** for them: the date and place of your first one, how many you've caught, and how many of that species you've caught since your last one. Counts start when the plugin is installed; it doesn't guess at catches from before.
-- **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It plays the record celebration and, if notifications are on, a notification.
+- **Bonzo always reacts,** whatever the record settings: "A real whopper! Get it to the taxidermist in Canifis before it shrinks!" It also gets the full record celebration, plus a notification if those are switched on.
 - **Two at once** (Rada's blessing, spirit flakes): each fish is its own entry.
 - **No odds and no prediction.** The plugin never shows the chance of a big fish or how "due" you are. That's what [Big Fish Probability](https://github.com/sepcol/big-fish-probability) does, and a dry-streak meter is the opposite of a good fishing story.
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
@@ -92,15 +94,17 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 
 ## 6. Data flows
 - Network: none.
-- Files: none (records go through `ConfigManager`). The records are small: per species, two records, a catch count and a count per tier; per big fish, its first catch, a count and the catch count at the last one. About 20 species in all.
+- Files: none (records go through `ConfigManager`). The records are small, for about 20 species in all:
+  - per species: the biggest and smallest catch, a catch count, and a count per tier
+  - per big fish: the first catch, a count, and the species' catch count at the last one
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
 - Config group: `silentframe-bonzos-trophy-wall`
 - Events it consumes, menu entries it changes, input it listens to: none. It listens (without consuming) to `ChatMessage` events of the game-message type, and ignores every other plugin's `ConfigChanged` events through `ConfigGroups.isOwn`.
-- Outside text: the game's catch message is only matched against our species table; the plugin never shows game text back to the player, only its own species names, so no outside text reaches the screen. Any text still shown from outside goes through `SafeText`.
+- Outside text: the game's catch message is only matched against our species table. The plugin shows only its own species names, never the game's text, so no outside text reaches the screen. If a later version ever shows outside text, it goes through `SafeText`.
 - Client thread: catch handling is a table lookup and one random roll, so it never blocks. Saving records goes through `ConfigManager`, which writes in the background.
-- What happens when it's turned off mid-game: everything removed by `PluginLifecycle`: the panel button, the event subscriptions and any pending notification.
+- What happens when it's turned off mid-game: `PluginLifecycle` removes everything, including the panel button, the event subscriptions and any pending notification.
 
 ## 8. Open questions
 1. **Catch messages.** Do all standard catches announce themselves with a "You catch…" message, and does the plural form ("some shrimps") need special handling? The wiki already shows the wording varies: "You catch a raw bass." but "You catch a shark!". So every message is confirmed in the dev client before the species table is final.
