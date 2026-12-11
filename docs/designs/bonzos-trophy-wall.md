@@ -105,7 +105,7 @@ The plugin treats these as the real thing, never as one of its own rolls:
 - **Other trophy fish** (big harpoonfish, giant blue krill, golden haddock, orangefin, huge halibut, purplefin, swift marlin, golden tench) come from methods outside version 1. They join the Mounted shelf when their method does.
 
 ### The trophy wall panel
-The trophy wall lives in RuneLite's side panel, opened from its own sidebar button. It draws nothing over the game, adds no menu entries, and its only button that changes anything is "Reset trophy wall", which asks for confirmation first and clears both tabs for the current account: the saved records and any batch not yet saved, so nothing old is written back. It's disabled at the login screen, where there's no account to clear. It has two tabs:
+The trophy wall lives in RuneLite's side panel, opened from its own sidebar button. It draws nothing over the game, adds no menu entries, and its only button that changes anything is "Reset trophy wall", which asks for confirmation first and clears both tabs for the current account, removing every one of the plugin's saved keys for that account. It's disabled at the login screen, where there's no account to clear. It has two tabs:
 - **Trophy wall:** a card for each species with its records and how many of each tier you've caught. Species you haven't caught yet stay on the list, greyed out. Cards sort by Fishing level, most recent record or best tier. Fish are grouped by fishing activity, so a later activity joins as a new section without a redesign.
 - **Mounted shelf:** one entry per big fish, as described above.
 
@@ -164,17 +164,17 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 - Files: none (records go through `ConfigManager`). The records are small, for about 20 species in all:
   - per species: the biggest and smallest catch, a catch count, and a count per tier
   - per big fish: the first catch, a count, and the species' catch count at the last one
-- **How records are saved:** in batches, not on every catch: every few minutes, on logout, when the plugin is switched off, when the client closes, and before RuneLite switches to another account's profile (for example a hop to a Leagues world). Each pending batch belongs to the profile it was caught under, so it's never written into another. An AFK fisher catches a fish every few seconds, and each save could be uploaded. Only a client crash can lose counts: at most the last few minutes.
-- **How records are laid out:** one config key per species, named by a fixed identifier that never changes with the display name, plus a version number from the first release, so a later version can convert old records without wiping anyone's trophy wall. This format is hard to change once players have records, so an ADR is planned to fix it before the build.
+- **How records are saved:** each change is written to `ConfigManager` straight away, under the RuneScape profile that's current at the moment of the catch. `ConfigManager` keeps every profile's records in memory and saves them to disk every 5 minutes and when the client closes, so the plugin adds no batching of its own, and a world hop needs no save. Only a client crash can lose counts: at most the last few minutes. See [ADR 0008](../decisions/0008-trophy-wall-record-storage.md).
+- **How records are laid out:** one config key per species, named by a fixed identifier that never changes with the display name, plus a version number from the first release, so a later version can convert old records without wiping anyone's trophy wall. This format is hard to change once players have records, so [ADR 0008](../decisions/0008-trophy-wall-record-storage.md) fixes it.
 - **Game modes:** RuneLite already keeps a separate profile for Leagues, Deadman and beta worlds, so catches there don't mix with a main account's records.
 - Kept in memory only, never saved: Bonzo's line order, and the "New record" badges. A badge marks a celebrated record set during this client session that you haven't yet seen in the panel; records set before a restart show without one.
 - Personal data shown, stored or logged: none. Records are tied to the account through RuneLite's own per-account profile; the plugin never reads the login name or account hash. Places are stored as a fishing area name from the plugin's own table, not as raw coordinates.
 
 ## 7. Coexistence with other plugins
 - Config group: `silentframe-bonzos-trophy-wall`
-- Events it consumes, menu entries it changes, input it listens to: none. It listens (without consuming) to `ChatMessage` events of the type the catch messages really use: RuneLite's built-in fishing plugin reads them as `SPAM`, the filterable type, and the "enormous" messages will be confirmed in the dev client (open question 1). It ignores every other plugin's `ConfigChanged` events through `ConfigGroups.isOwn`.
+- Events it consumes, menu entries it changes, input it listens to: none. It listens (without consuming) to `ChatMessage` events of the type the catch messages really use: RuneLite's built-in fishing plugin reads them as `SPAM`, the filterable type, and the "enormous" messages will be confirmed in the dev client (open question 1). It ignores every other plugin's `ConfigChanged` events through `ConfigGroups.isOwn`, and skips its own record changes (the ones saved per RuneScape profile), so its own writes never set it off.
 - Outside text: the game's catch message is only matched against our species table. The plugin shows only its own species names, never the game's text, so no outside text reaches the screen. If a later version ever shows outside text, it goes through `SafeText`.
-- Client thread: catch handling is a table lookup and one random roll, so it never blocks. Records are saved in batches through `ConfigManager`, which writes in the background.
+- Client thread: catch handling is a table lookup and one random roll, so it never blocks. Records are written to `ConfigManager`, which only updates memory and saves to disk in the background.
 - What happens when it's turned off mid-game: RuneLite removes the plugin's own event subscriptions itself, and `PluginLifecycle` removes everything the plugin registers by hand, including the panel button.
 
 ## 8. Open questions
@@ -189,7 +189,7 @@ Nothing else. Chat lines (`ChatMessageManager`), notifications (`Notifier`) and 
 This section adds the look of the panel and Bonzo's lines to the design approved above. The behaviour in section 1 still applies; this section only adds detail.
 
 ### The panel
-The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins. The sketches below aren't to scale, and their numbers are only examples: version 1 covers about 20 species.
+The side panel is 225 pixels wide and never scrolls sideways (`PluginPanel.PANEL_WIDTH`), so everything stacks top to bottom. It's built from RuneLite's standard parts: `PluginPanel`, `MaterialTabGroup` for the tabs, `ItemManager.getImage` for fish icons, and `ColorScheme` colours, so it looks at home next to other plugins. A [mockup of both tabs](https://github.com/silent-frame/runelite-plugins/pull/4) is in the description of the PR that added this section. The sketches below aren't to scale, and their numbers are only examples: version 1 covers about 20 species.
 
 **The Trophy wall tab** (the default):
 
